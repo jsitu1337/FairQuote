@@ -14,6 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
 .wrap{max-width:980px;margin:0 auto;padding:0 20px}
 nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
 .logo{font-weight:800;font-size:20px;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:8px}.logo .mk{width:28px;height:28px;flex:none}
+.tag.s{background:transparent;border:1px dashed var(--line);color:var(--mut)}.sn{margin:10px 0 0;font-size:13px;color:var(--mut)}
 .fbfab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:5;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:9px 16px;font:600 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12)}.fbfab:hover{border-color:var(--acc);color:var(--acc)}
 .disc{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--acc2);color:var(--ink);font-size:13px;line-height:1.45}.disc b{color:var(--acc)}
 @media (max-width:480px){nav .btn{white-space:nowrap;padding:8px 10px;font-size:14px}.navr{gap:6px}.logo{font-size:18px;gap:6px}.logo .mk{width:22px;height:22px}}.logo span{color:var(--acc)}
@@ -425,22 +426,23 @@ Object.keys(TR).forEach(function(t){h+='<optgroup label="'+esc(t)+'">'+TR[t].map
 $("svc").innerHTML=h;$("svc").value=sel||""}
 function tabs(){var cl=tr==="Cleaning";$("fbed").hidden=$("fbath").hidden=!cl;if(!cl){$("fbed").value="";$("fbath").value=""}$("tabs").innerHTML=Object.keys(TR).map(function(t){return'<button class="tab'+(t===tr?' on':'')+'" data-t="'+t+'">'+t+'</button>'}).join('');
 document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){tr=b.dataset.t;track("trade_selected",{trade:tr});buildSvc("");render();tabs()}})}
+function ago(t){var n=Math.floor((Date.now()-t)/864e5);return n<=0?"Today":n===1?"1 day ago":n+" days ago"}
 function render(){
 var sv=$("svc").value,ct=$("city").value.trim().toLowerCase(),fb=tr==="Cleaning"?$("fbed").value:"",fa=tr==="Cleaning"?$("fbath").value:"";
 var L=D.filter(function(r){return r.t===tr&&(!sv||r.s===sv)&&(!ct||r.c.toLowerCase().indexOf(ct)>-1||(r.z&&r.z.indexOf(ct)===0))&&(!fb||(fb==="5"?r.b>=5:r.b===+fb))&&(!fa||(fa==="4"?Math.floor(r.ba)>=4:Math.floor(r.ba)===+fa))}).sort(function(a,b){return b.d-a.d});
-var P=L.map(function(r){return r.p});
+var RL=L.filter(function(r){return!r.x}),B=RL.length>=3?RL:L,hasS=B.some(function(r){return r.x}),P=B.map(function(r){return r.p});
 if(!L.length){$("summary").innerHTML='<div class="empty">No reports yet for this combination. Be the first to share a price.</div>';$("rows").innerHTML="";return}
 var mn=Math.min.apply(null,P),mx=Math.max.apply(null,P),med=q(P,.5),a=q(P,.25),b=q(P,.75),sp=(mx-mn)||1,pc=function(v){return((v-mn)/sp*100)+"%"};
-$("summary").innerHTML='<div class="stats"><div class="stat"><small>Median</small><b>'+money(med)+'</b></div><div class="stat"><small>Typical range</small><b>'+money(a)+'–'+money(b)+'</b></div><div class="stat"><small>Reports</small><b>'+L.length+'</b></div></div>'
+$("summary").innerHTML='<div class="stats"><div class="stat"><small>Median</small><b>'+money(med)+'</b></div><div class="stat"><small>Typical range</small><b>'+money(a)+'–'+money(b)+'</b></div><div class="stat"><small>Reports</small><b>'+B.length+'</b></div></div>'
 +'<div class="range"><i style="left:'+pc(a)+';width:'+((b-a)/sp*100)+'%"></i><u style="left:'+pc(med)+'"></u></div><div class="lab"><span>Lowest '+money(mn)+'</span><span>Highest '+money(mx)+'</span></div>'
-+'<p style="color:var(--mut);font-size:14px;margin:14px 0 0">The bar shows the middle half of reported prices; the line marks the median. A quote far above the range is worth questioning.</p>';
-$("rows").innerHTML=L.map(function(r){return'<tr><td>'+esc(r.s)+(r.b!=null?' <span style="color:var(--mut)">'+(r.b===0?'Studio':r.b+' bd')+' / '+r.ba+' ba</span>':'')+'</td><td>'+esc(r.c)+(r.z?' <span style="color:var(--mut)">'+esc(r.z)+'</span>':'')+'</td><td class="p">'+money(r.p)+'</td><td><span class="tag'+(r.y==="Charged"?' c':'')+'">'+esc(r.y)+'</span></td><td>'+new Date(r.d).toLocaleDateString("en-US",{month:"short",day:"numeric"})+'</td></tr>'}).join("")}
++(hasS?'<p class="sn">Includes sample data. We\'ll switch to real reports only once there are enough.</p>':'')+'<p style="color:var(--mut);font-size:14px;margin:14px 0 0">The bar shows the middle half of reported prices; the line marks the median. A quote far above the range is worth questioning.</p>';
+$("rows").innerHTML=L.map(function(r){return'<tr><td>'+esc(r.s)+(r.b!=null?' <span style="color:var(--mut)">'+(r.b===0?'Studio':r.b+' bd')+' / '+r.ba+' ba</span>':'')+'</td><td>'+esc(r.c)+(r.z?' <span style="color:var(--mut)">'+esc(r.z)+'</span>':'')+'</td><td class="p">'+money(r.p)+'</td><td><span class="tag'+(r.y==="Charged"?' c':'')+'">'+esc(r.y)+'</span>'+(r.x?' <span class="tag s" title="Sample data, not a real report">Sample</span>':'')+'</td><td title="'+new Date(r.d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})+'" style="white-space:nowrap">'+ago(r.d)+'</td></tr>'}).join("")}
 
 async function load(){
 if(!db){$("summary").innerHTML='<div class="empty">Prices are unavailable right now. Please try again later.</div>';return}
-var res=await db.from("reports").select("trade,service,city,zip,price,kind,bedrooms,bathrooms,created_at").order("created_at",{ascending:false}).limit(2000);
+var res=await db.from("reports").select("trade,service,city,zip,price,kind,bedrooms,bathrooms,is_sample,created_at").order("created_at",{ascending:false}).limit(2000);
 if(res.error){$("summary").innerHTML='<div class="empty">Could not load prices right now. Please try again later.</div>';return}
-D=res.data.map(function(r){return{t:r.trade,s:r.service,c:r.city,z:r.zip,p:Number(r.price),y:r.kind,b:r.bedrooms,ba:r.bathrooms==null?null:Number(r.bathrooms),d:new Date(r.created_at).getTime()}});render()}
+D=res.data.map(function(r){return{t:r.trade,s:r.service,c:r.city,z:r.zip,p:Number(r.price),y:r.kind,b:r.bedrooms,ba:r.bathrooms==null?null:Number(r.bathrooms),x:!!r.is_sample,d:new Date(r.created_at).getTime()}});render()}
 
 $("svc").onchange=function(){var v=$("svc").value,t=v?tradeOf(v):"";if(t&&t!==tr){tr=t;tabs();buildSvc(v)}render()};$("city").oninput=render;$("fbed").onchange=render;$("fbath").onchange=render;
 opts($("f-trade"),Object.keys(TR));
@@ -464,7 +466,7 @@ var row={trade:$("f-trade").value,service:$("f-svc").value,city:c,zip:z,price:p,
 if(row.trade==="Cleaning"){row.bedrooms=+$("f-bed").value;row.bathrooms=+$("f-bath").value}
 $("save").disabled=true;
 if(db){var r=await db.from("reports").insert(row);if(r.error){var m=r.error.message||"";err.textContent=/daily_limit/.test(m)?"You've already shared a price in the last 24 hours. Come back tomorrow to share another.":/verify_required/.test(m)?"Please verify your email address before sharing a price.":/login_required|row-level security|permission denied|JWT/i.test(m)?"Please log in to share a price.":"Could not save. Please try again.";if(/daily_limit/.test(m))track("share_daily_limit");$("save").disabled=false;return}}
-D.unshift({t:row.trade,s:row.service,c:row.city,z:row.zip,p:row.price,y:row.kind,b:row.bedrooms!=null?row.bedrooms:null,ba:row.bathrooms!=null?row.bathrooms:null,d:Date.now()});
+D.unshift({x:false,t:row.trade,s:row.service,c:row.city,z:row.zip,p:row.price,y:row.kind,b:row.bedrooms!=null?row.bedrooms:null,ba:row.bathrooms!=null?row.bathrooms:null,d:Date.now()});
 tr=row.trade;tabs();buildSvc(row.service);$("city").value=row.city;render();
 track("price_submitted",{trade:row.trade,service:row.service,kind:row.kind});$("f-price").value="";$("save").disabled=false;$("dlg").close()};
 function qfs(){opts($("q-svc"),TR[$("q-trade").value]);$("q-size").hidden=$("q-trade").value!=="Cleaning"}
