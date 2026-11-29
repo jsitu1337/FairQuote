@@ -8,7 +8,7 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f7f6f2;--card:#fff;--ink:#1c2321;--mut:#667069;--line:#e3e1d9;--acc:#0f7a5c;--acc2:#e8f4ef;--on:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#121715;--card:#1b221f;--ink:#eef2ef;--mut:#9aa7a0;--line:#2c3631;--acc:#3ccf9f;--acc2:#18332a;--on:#0b1410}}
-*{box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
 .wrap{max-width:980px;margin:0 auto;padding:0 20px}
 nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
@@ -66,7 +66,7 @@ textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid v
 <div class="banner" id="banner" hidden>Demo mode: add your Supabase URL and key in index.html to go live. Submissions here are not shared.</div>
 </header>
 <div class="tabs" id="tabs"></div>
-<div class="filters"><select id="svc"></select><input id="city" placeholder="Search city or ZIP code" autocomplete="off"></div>
+<div class="filters"><select id="svc"></select><input id="city" placeholder="Search city or ZIP code" autocomplete="off"><select id="fbed" hidden><option value="">Any bedrooms</option><option value="0">Studio</option><option value="1">1 bed</option><option value="2">2 beds</option><option value="3">3 beds</option><option value="4">4 beds</option><option value="5">5+ beds</option></select><select id="fbath" hidden><option value="">Any bathrooms</option><option value="1">1 bath</option><option value="2">2 baths</option><option value="3">3 baths</option><option value="4">4+ baths</option></select></div>
 <section class="card" id="summary"></section>
 <section class="card cta"><div><h3>Want quotes from local pros?</h3><p>Tell us about your job once and we’ll connect you with pros in your ZIP code.</p></div><button class="btn" id="ctaBtn">Get quotes for this job</button></section>
 <section class="card"><div class="tw"><table><thead><tr><th>Service</th><th>City</th><th>Price</th><th>Type</th><th>Date</th></tr></thead><tbody id="rows"></tbody></table></div></section>
@@ -78,6 +78,7 @@ textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid v
 <p style="margin:0;color:var(--mut);font-size:14px">Anonymous. Please don't include names or addresses.</p>
 <label>Trade</label><select id="f-trade"></select>
 <label>Service</label><select id="f-svc"></select>
+<div class="row" id="f-size" hidden><div><label>Bedrooms</label><select id="f-bed"><option value="0">Studio</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div><div><label>Bathrooms</label><select id="f-bath"><option value="1">1</option><option value="1.5">1.5</option><option value="2">2</option><option value="2.5">2.5</option><option value="3">3</option><option value="3.5">3.5</option><option value="4">4</option><option value="5">5</option></select></div></div>
 <div class="row"><div><label>City or ZIP code</label><input id="f-city" placeholder="Oakland or 94607"></div>
 <div><label>Price (USD)</label><input id="f-price" type="number" min="1" max="200000" inputmode="numeric" placeholder="450"></div></div>
 <label>I was…</label><select id="f-type"><option>Paid</option><option>Charged</option></select>
@@ -93,6 +94,7 @@ textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid v
 <p style="margin:0;color:var(--mut);font-size:14px">Free. Tell us about your job once and we’ll follow up by email.</p>
 <div class="row"><div><label>Trade</label><select id="q-trade"></select></div><div><label>ZIP code</label><input id="q-zip" inputmode="numeric" maxlength="5" placeholder="94501"></div></div>
 <label>Service</label><select id="q-svc"></select>
+<div class="row" id="q-size" hidden><div><label>Bedrooms</label><select id="q-bed"><option value="0">Studio</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div><div><label>Bathrooms</label><select id="q-bath"><option value="1">1</option><option value="1.5">1.5</option><option value="2">2</option><option value="2.5">2.5</option><option value="3">3</option><option value="3.5">3.5</option><option value="4">4</option><option value="5">5</option></select></div></div>
 <label>When do you need it?</label><select id="q-time"><option>ASAP</option><option>This week</option><option selected>This month</option><option>Just researching</option></select>
 <label>Describe the job</label><textarea id="q-det" maxlength="1000" placeholder="e.g. 40-gallon gas water heater is leaking, garage install, need it replaced."></textarea>
 <div class="row"><div><label>Your name</label><input id="q-name" autocomplete="name"></div><div><label>Phone (optional)</label><input id="q-phone" type="tel" autocomplete="tel"></div></div>
@@ -128,11 +130,19 @@ try{ if(/^https:\/\//.test(SUPABASE_URL) && window.supabase) db = window.supabas
 
 var TR={Plumbing:["Water heater install","Drain cleaning","Toilet repair","Leak repair"],
 HVAC:["AC tune-up","Furnace repair","AC install","Duct cleaning"],
-Cleaning:["Standard home clean (2BR)","Deep clean","Move-out clean","Window cleaning"],
+Cleaning:["Standard home clean","Deep clean","Move-out clean","Post-construction clean"],
 Electrical:["Outlet install","Panel upgrade","Ceiling fan install","EV charger install"],
 Roofing:["Leak patch","Full re-roof (avg home)"],
-Landscaping:["Lawn mowing (monthly)","Tree trimming"]};
-var DEMO=[["Plumbing","Water heater install","Oakland","94607",1850,"Paid"],["Plumbing","Water heater install","San Jose","95112",2400,"Paid"],["Plumbing","Drain cleaning","Oakland","94607",220,"Paid"],["HVAC","AC tune-up","Oakland","94607",140,"Paid"],["HVAC","AC install","San Diego","92101",7800,"Paid"],["Cleaning","Standard home clean (2BR)","Oakland","94607",170,"Paid"],["Cleaning","Standard home clean (2BR)","Fresno","93721",120,"Charged"],["Electrical","Panel upgrade","San Jose","95112",3900,"Paid"]];
+Landscaping:["Lawn mowing (monthly)","Sod installation","Irrigation repair","Yard design & install"],
+Gardening:["Garden maintenance (monthly)","Planting & bed install","Hedge trimming","Weeding & cleanup"],
+Windows:["Exterior window cleaning","Interior + exterior cleaning","Window replacement (per window)","Screen repair"],
+"Water Treatment":["Water softener install","Whole-home filter install","Reverse osmosis system","Water test & service"],
+"Garage Doors":["Spring replacement","Opener install","Door replacement (single)","Door repair"],
+"Pest Control":["General pest treatment","Termite inspection","Termite treatment","Rodent removal"],
+"Junk Removal":["Single item pickup","Half truckload","Full truckload","Garage or storage cleanout"],
+"Tree Services":["Tree trimming","Tree removal","Stump grinding","Storm cleanup"],
+"Pool Cleaning":["Weekly pool service (monthly)","One-time deep clean","Pool equipment repair","Green pool recovery"]};
+var DEMO=[["Plumbing","Water heater install","Oakland","94607",1850,"Paid"],["HVAC","AC tune-up","Oakland","94607",140,"Paid"],["Cleaning","Standard home clean","Oakland","94607",170,"Paid",2,1],["Cleaning","Standard home clean","San Jose","95112",240,"Paid",3,2],["Cleaning","Deep clean","Fresno","93721",260,"Charged",3,2],["Pest Control","General pest treatment","Oakland","94607",120,"Paid"],["Tree Services","Tree removal","San Jose","95112",1400,"Paid"],["Pool Cleaning","Weekly pool service (monthly)","San Diego","92101",140,"Charged"]];
 var ZM={"Oakland":"94607","San Jose":"95112","Sacramento":"95814","Fresno":"93721","San Diego":"92101","Alameda":"94501"},ZC={};
 for(var k in ZM)ZC[ZM[k]]=k;
 var D=[],tr="Plumbing";
@@ -141,28 +151,28 @@ var money=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 function q(a,f){var s=a.slice().sort(function(x,y){return x-y}),k=(s.length-1)*f,lo=Math.floor(k),hi=Math.ceil(k);return s[lo]+(s[hi]-s[lo])*(k-lo)}
 function opts(el,list,first){el.innerHTML=(first?'<option value="">'+first+'</option>':'')+list.map(function(x){return'<option>'+esc(x)+'</option>'}).join('')}
-function tabs(){$("tabs").innerHTML=Object.keys(TR).map(function(t){return'<button class="tab'+(t===tr?' on':'')+'" data-t="'+t+'">'+t+'</button>'}).join('');
+function tabs(){var cl=tr==="Cleaning";$("fbed").hidden=$("fbath").hidden=!cl;if(!cl){$("fbed").value="";$("fbath").value=""}$("tabs").innerHTML=Object.keys(TR).map(function(t){return'<button class="tab'+(t===tr?' on':'')+'" data-t="'+t+'">'+t+'</button>'}).join('');
 document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){tr=b.dataset.t;opts($("svc"),TR[tr],"All services");render();tabs()}})}
 function render(){
-var sv=$("svc").value,ct=$("city").value.trim().toLowerCase();
-var L=D.filter(function(r){return r.t===tr&&(!sv||r.s===sv)&&(!ct||r.c.toLowerCase().indexOf(ct)>-1||(r.z&&r.z.indexOf(ct)===0))}).sort(function(a,b){return b.d-a.d});
+var sv=$("svc").value,ct=$("city").value.trim().toLowerCase(),fb=tr==="Cleaning"?$("fbed").value:"",fa=tr==="Cleaning"?$("fbath").value:"";
+var L=D.filter(function(r){return r.t===tr&&(!sv||r.s===sv)&&(!ct||r.c.toLowerCase().indexOf(ct)>-1||(r.z&&r.z.indexOf(ct)===0))&&(!fb||(fb==="5"?r.b>=5:r.b===+fb))&&(!fa||(fa==="4"?Math.floor(r.ba)>=4:Math.floor(r.ba)===+fa))}).sort(function(a,b){return b.d-a.d});
 var P=L.map(function(r){return r.p});
 if(!L.length){$("summary").innerHTML='<div class="empty">No reports yet for this combination. Be the first to share a price.</div>';$("rows").innerHTML="";return}
 var mn=Math.min.apply(null,P),mx=Math.max.apply(null,P),med=q(P,.5),a=q(P,.25),b=q(P,.75),sp=(mx-mn)||1,pc=function(v){return((v-mn)/sp*100)+"%"};
 $("summary").innerHTML='<div class="stats"><div class="stat"><small>Median</small><b>'+money(med)+'</b></div><div class="stat"><small>Typical range</small><b>'+money(a)+'–'+money(b)+'</b></div><div class="stat"><small>Reports</small><b>'+L.length+'</b></div></div>'
 +'<div class="range"><i style="left:'+pc(a)+';width:'+((b-a)/sp*100)+'%"></i><u style="left:'+pc(med)+'"></u></div><div class="lab"><span>Lowest '+money(mn)+'</span><span>Highest '+money(mx)+'</span></div>'
 +'<p style="color:var(--mut);font-size:14px;margin:14px 0 0">The bar shows the middle half of reported prices; the line marks the median. A quote far above the range is worth questioning.</p>';
-$("rows").innerHTML=L.map(function(r){return'<tr><td>'+esc(r.s)+'</td><td>'+esc(r.c)+(r.z?' <span style="color:var(--mut)">'+esc(r.z)+'</span>':'')+'</td><td class="p">'+money(r.p)+'</td><td><span class="tag'+(r.y==="Charged"?' c':'')+'">'+esc(r.y)+'</span></td><td>'+new Date(r.d).toLocaleDateString("en-US",{month:"short",day:"numeric"})+'</td></tr>'}).join("")}
+$("rows").innerHTML=L.map(function(r){return'<tr><td>'+esc(r.s)+(r.b!=null?' <span style="color:var(--mut)">'+(r.b===0?'Studio':r.b+' bd')+' / '+r.ba+' ba</span>':'')+'</td><td>'+esc(r.c)+(r.z?' <span style="color:var(--mut)">'+esc(r.z)+'</span>':'')+'</td><td class="p">'+money(r.p)+'</td><td><span class="tag'+(r.y==="Charged"?' c':'')+'">'+esc(r.y)+'</span></td><td>'+new Date(r.d).toLocaleDateString("en-US",{month:"short",day:"numeric"})+'</td></tr>'}).join("")}
 
 async function load(){
-if(!db){$("banner").hidden=false;D=DEMO.map(function(r,i){return{t:r[0],s:r[1],c:r[2],z:r[3],p:r[4],y:r[5],d:Date.now()-(i*3+2)*864e5}});render();return}
-var res=await db.from("reports").select("trade,service,city,zip,price,kind,created_at").order("created_at",{ascending:false}).limit(2000);
+if(!db){$("banner").hidden=false;D=DEMO.map(function(r,i){return{t:r[0],s:r[1],c:r[2],z:r[3],p:r[4],y:r[5],b:r[6]==null?null:r[6],ba:r[7]==null?null:r[7],d:Date.now()-(i*3+2)*864e5}});render();return}
+var res=await db.from("reports").select("trade,service,city,zip,price,kind,bedrooms,bathrooms,created_at").order("created_at",{ascending:false}).limit(2000);
 if(res.error){$("summary").innerHTML='<div class="empty">Could not load prices right now. Please try again later.</div>';return}
-D=res.data.map(function(r){return{t:r.trade,s:r.service,c:r.city,z:r.zip,p:Number(r.price),y:r.kind,d:new Date(r.created_at).getTime()}});render()}
+D=res.data.map(function(r){return{t:r.trade,s:r.service,c:r.city,z:r.zip,p:Number(r.price),y:r.kind,b:r.bedrooms,ba:r.bathrooms==null?null:Number(r.bathrooms),d:new Date(r.created_at).getTime()}});render()}
 
-$("svc").onchange=render;$("city").oninput=render;
+$("svc").onchange=render;$("city").oninput=render;$("fbed").onchange=render;$("fbath").onchange=render;
 opts($("f-trade"),Object.keys(TR));
-function fs(){opts($("f-svc"),TR[$("f-trade").value])}
+function fs(){opts($("f-svc"),TR[$("f-trade").value]);$("f-size").hidden=$("f-trade").value!=="Cleaning"}
 $("f-trade").onchange=fs;fs();
 $("open").onclick=function(){$("f-trade").value=tr;fs();$("err").textContent="";$("dlg").showModal()};
 $("cancel").onclick=function(){$("dlg").close()};
@@ -176,13 +186,14 @@ if(!(p>=1&&p<=200000)||!c){err.textContent="Please add a city or ZIP code and a 
 var z=null;
 if(/^\d{5}$/.test(c)){z=c;c=ZC[z]||("ZIP "+z)}else{c=c.replace(/\b\w/g,function(x){return x.toUpperCase()}).slice(0,60);z=ZM[c]||null}
 var row={trade:$("f-trade").value,service:$("f-svc").value,city:c,zip:z,price:p,kind:$("f-type").value};
+if(row.trade==="Cleaning"){row.bedrooms=+$("f-bed").value;row.bathrooms=+$("f-bath").value}
 $("save").disabled=true;
 if(db){var r=await db.from("reports").insert(row);if(r.error){err.textContent="Could not save. Please try again.";$("save").disabled=false;return}}
 try{localStorage.setItem("fq_last",String(Date.now()))}catch(e){}
-D.unshift({t:row.trade,s:row.service,c:row.city,z:row.zip,p:row.price,y:row.kind,d:Date.now()});
+D.unshift({t:row.trade,s:row.service,c:row.city,z:row.zip,p:row.price,y:row.kind,b:row.bedrooms!=null?row.bedrooms:null,ba:row.bathrooms!=null?row.bathrooms:null,d:Date.now()});
 tr=row.trade;tabs();opts($("svc"),TR[tr],"All services");$("svc").value=row.service;$("city").value=row.city;render();
 $("f-price").value="";$("save").disabled=false;$("dlg").close()};
-function qfs(){opts($("q-svc"),TR[$("q-trade").value])}
+function qfs(){opts($("q-svc"),TR[$("q-trade").value]);$("q-size").hidden=$("q-trade").value!=="Cleaning"}
 opts($("q-trade"),Object.keys(TR));$("q-trade").onchange=qfs;qfs();
 $("ctaBtn").onclick=function(){
 $("q-trade").value=tr;qfs();if($("svc").value)$("q-svc").value=$("svc").value;
@@ -202,6 +213,7 @@ if(name.length<2){e.textContent="Please enter your name.";return}
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){e.textContent="Please enter a valid email address.";return}
 if(!$("q-ok").checked){e.textContent="Please tick the box to agree to share your details.";return}
 var row={trade:$("q-trade").value,service:$("q-svc").value,zip:zip,city:ZC[zip]||null,details:det,timeline:$("q-time").value,name:name,email:email,phone:$("q-phone").value.trim()||null,consent:true};
+if(row.trade==="Cleaning"){row.bedrooms=+$("q-bed").value;row.bathrooms=+$("q-bath").value}
 $("qsend").disabled=true;
 if(db){var r=await db.from("leads").insert(row);if(r.error){e.textContent="Could not send. Please try again.";$("qsend").disabled=false;return}}
 try{localStorage.setItem("fq_lastq",String(Date.now()))}catch(x){}
