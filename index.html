@@ -100,7 +100,7 @@ a.logo{color:var(--ink);text-decoration:none}
 <div class="filters"><select id="svc"></select><input id="city" placeholder="Search city or ZIP code" autocomplete="off"><select id="fbed" hidden><option value="">Any bedrooms</option><option value="0">Studio</option><option value="1">1 bed</option><option value="2">2 beds</option><option value="3">3 beds</option><option value="4">4 beds</option><option value="5">5+ beds</option></select><select id="fbath" hidden><option value="">Any bathrooms</option><option value="1">1 bath</option><option value="2">2 baths</option><option value="3">3 baths</option><option value="4">4+ baths</option></select></div>
 <section class="card" id="summary"></section>
 <section class="card cta"><div><h3>Want quotes from local pros?</h3><p>Tell us about your job once and we’ll connect you with pros in your ZIP code.</p></div><button class="btn" id="ctaBtn">Get quotes for this job</button></section>
-<section class="card"><div class="tw"><table><thead><tr><th>Service</th><th>City</th><th>Price</th><th>Type</th><th>Date</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="card"><div class="tw"><table><thead><tr><th>Service</th><th>City</th><th>Price</th><th>Type</th><th>Job date</th><th>Reported</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 
 </div>
 <section id="v-about" hidden>
@@ -285,6 +285,7 @@ a.logo{color:var(--ink);text-decoration:none}
 <div class="row"><div><label>City or ZIP code</label><input id="f-city" placeholder="Oakland or 94607"></div>
 <div><label>Price (USD)</label><input id="f-price" type="number" min="1" max="200000" inputmode="numeric" placeholder="450"></div></div>
 <label>I was…</label><select id="f-type"><option>Paid</option><option>Charged</option></select>
+<label for="f-jm">When was the work done?</label><select id="f-jm"></select>
 <div class="hp"><label>Website</label><input id="f-web" tabindex="-1" autocomplete="off"></div>
 <p style="margin:12px 0 0;font-size:12px;color:var(--mut)">By submitting, you agree to our <a class="lnk dl" href="#terms">Terms</a> and <a class="lnk dl" href="#privacy">Privacy Policy</a>.</p>
 <div class="err" id="err"></div>
@@ -427,6 +428,10 @@ $("svc").innerHTML=h;$("svc").value=sel||""}
 function tabs(){var cl=tr==="Cleaning";$("fbed").hidden=$("fbath").hidden=!cl;if(!cl){$("fbed").value="";$("fbath").value=""}$("tabs").innerHTML=Object.keys(TR).map(function(t){return'<button class="tab'+(t===tr?' on':'')+'" data-t="'+t+'">'+t+'</button>'}).join('');
 document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){tr=b.dataset.t;track("trade_selected",{trade:tr});buildSvc("");render();tabs()}})}
 function ago(t){var n=Math.floor((Date.now()-t)/864e5);return n<=0?"Today":n===1?"1 day ago":n+" days ago"}
+var MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function jobLabel(r){var j=r.j;if(!j){var d=new Date(r.d);return MN[d.getMonth()]+" "+d.getFullYear()}var a=String(j).split("-");return MN[+a[1]-1]+" "+a[0]}
+function buildJm(){var h="",n=new Date();for(var i=0;i<24;i++){var d=new Date(n.getFullYear(),n.getMonth()-i,1);var v=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-01";h+='<option value="'+v+'">'+d.toLocaleDateString("en-US",{month:"long",year:"numeric"})+'</option>'}$("f-jm").innerHTML=h}
+buildJm();
 function render(){
 var sv=$("svc").value,ct=$("city").value.trim().toLowerCase(),fb=tr==="Cleaning"?$("fbed").value:"",fa=tr==="Cleaning"?$("fbath").value:"";
 var L=D.filter(function(r){return r.t===tr&&(!sv||r.s===sv)&&(!ct||r.c.toLowerCase().indexOf(ct)>-1||(r.z&&r.z.indexOf(ct)===0))&&(!fb||(fb==="5"?r.b>=5:r.b===+fb))&&(!fa||(fa==="4"?Math.floor(r.ba)>=4:Math.floor(r.ba)===+fa))}).sort(function(a,b){return b.d-a.d});
@@ -436,13 +441,13 @@ var mn=Math.min.apply(null,P),mx=Math.max.apply(null,P),med=q(P,.5),a=q(P,.25),b
 $("summary").innerHTML='<div class="stats"><div class="stat"><small>Median</small><b>'+money(med)+'</b></div><div class="stat"><small>Typical range</small><b>'+money(a)+'–'+money(b)+'</b></div><div class="stat"><small>Reports</small><b>'+B.length+'</b></div></div>'
 +'<div class="range"><i style="left:'+pc(a)+';width:'+((b-a)/sp*100)+'%"></i><u style="left:'+pc(med)+'"></u></div><div class="lab"><span>Lowest '+money(mn)+'</span><span>Highest '+money(mx)+'</span></div>'
 +(hasS?'<p class="sn">Includes estimates from published cost guides. We\'ll use real reports only once there are enough.</p>':'')+'<p style="color:var(--mut);font-size:14px;margin:14px 0 0">The bar shows the middle half of reported prices; the line marks the median. A quote far above the range is worth questioning.</p>';
-$("rows").innerHTML=L.map(function(r){return'<tr><td>'+esc(r.s)+(r.b!=null?' <span style="color:var(--mut)">'+(r.b===0?'Studio':r.b+' bd')+' / '+r.ba+' ba</span>':'')+'</td><td>'+esc(r.c)+(r.z?' <span style="color:var(--mut)">'+esc(r.z)+'</span>':'')+'</td><td class="p">'+money(r.p)+'</td><td><span class="tag'+(r.y==="Charged"?' c':'')+'">'+esc(r.y)+'</span>'+(r.x?' <span class="tag s" title="Estimated from published cost guides, not a user report">Estimate</span>':'')+'</td><td title="'+new Date(r.d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})+'" style="white-space:nowrap">'+ago(r.d)+'</td></tr>'}).join("")}
+$("rows").innerHTML=L.map(function(r){return'<tr><td>'+esc(r.s)+(r.b!=null?' <span style="color:var(--mut)">'+(r.b===0?'Studio':r.b+' bd')+' / '+r.ba+' ba</span>':'')+'</td><td>'+esc(r.c)+(r.z?' <span style="color:var(--mut)">'+esc(r.z)+'</span>':'')+'</td><td class="p">'+money(r.p)+'</td><td><span class="tag'+(r.y==="Charged"?' c':'')+'">'+esc(r.y)+'</span>'+(r.x?' <span class="tag s" title="Estimated from published cost guides, not a user report">Estimate</span>':'')+'</td><td style="white-space:nowrap">'+jobLabel(r)+'</td><td style="white-space:nowrap;color:var(--mut)" title="'+new Date(r.d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})+'">'+ago(r.d)+'</td></tr>'}).join("")}
 
 async function load(){
 if(!db){$("summary").innerHTML='<div class="empty">Prices are unavailable right now. Please try again later.</div>';return}
-var res=await db.from("reports").select("trade,service,city,zip,price,kind,bedrooms,bathrooms,is_sample,created_at").order("created_at",{ascending:false}).limit(2000);
+var res=await db.from("reports").select("trade,service,city,zip,price,kind,bedrooms,bathrooms,is_sample,job_month,created_at").order("created_at",{ascending:false}).limit(2000);
 if(res.error){$("summary").innerHTML='<div class="empty">Could not load prices right now. Please try again later.</div>';return}
-D=res.data.map(function(r){return{t:r.trade,s:r.service,c:r.city,z:r.zip,p:Number(r.price),y:r.kind,b:r.bedrooms,ba:r.bathrooms==null?null:Number(r.bathrooms),x:!!r.is_sample,d:new Date(r.created_at).getTime()}});render()}
+D=res.data.map(function(r){return{t:r.trade,s:r.service,c:r.city,z:r.zip,p:Number(r.price),y:r.kind,b:r.bedrooms,ba:r.bathrooms==null?null:Number(r.bathrooms),x:!!r.is_sample,j:r.job_month||null,d:new Date(r.created_at).getTime()}});render()}
 
 $("svc").onchange=function(){var v=$("svc").value,t=v?tradeOf(v):"";if(t&&t!==tr){tr=t;tabs();buildSvc(v)}render()};$("city").oninput=render;$("fbed").onchange=render;$("fbath").onchange=render;
 opts($("f-trade"),Object.keys(TR));
@@ -462,11 +467,11 @@ var p=parseFloat($("f-price").value),c=$("f-city").value.trim();
 if(!(p>=1&&p<=200000)||!c){err.textContent="Please add a city or ZIP code and a price (1–200,000).";return}
 var z=null;
 if(/^\d{5}$/.test(c)){z=c;c=ZC[z]||("ZIP "+z)}else{c=c.replace(/\b\w/g,function(x){return x.toUpperCase()}).slice(0,60);z=ZM[c]||null}
-var row={trade:$("f-trade").value,service:$("f-svc").value,city:c,zip:z,price:p,kind:$("f-type").value};
+var row={trade:$("f-trade").value,service:$("f-svc").value,city:c,zip:z,price:p,kind:$("f-type").value,job_month:$("f-jm").value};
 if(row.trade==="Cleaning"){row.bedrooms=+$("f-bed").value;row.bathrooms=+$("f-bath").value}
 $("save").disabled=true;
-if(db){var r=await db.from("reports").insert(row);if(r.error){var m=r.error.message||"";err.textContent=/daily_limit/.test(m)?"You've already shared a price in the last 24 hours. Come back tomorrow to share another.":/verify_required/.test(m)?"Please verify your email address before sharing a price.":/login_required|row-level security|permission denied|JWT/i.test(m)?"Please log in to share a price.":"Could not save. Please try again.";if(/daily_limit/.test(m))track("share_daily_limit");$("save").disabled=false;return}}
-D.unshift({x:false,t:row.trade,s:row.service,c:row.city,z:row.zip,p:row.price,y:row.kind,b:row.bedrooms!=null?row.bedrooms:null,ba:row.bathrooms!=null?row.bathrooms:null,d:Date.now()});
+if(db){var r=await db.from("reports").insert(row);if(r.error){var m=r.error.message||"";err.textContent=/daily_limit/.test(m)?"You've already shared a price in the last 24 hours. Come back tomorrow to share another.":/bad_job_date/.test(m)?"Please pick a month within the last 3 years, not in the future.":/verify_required/.test(m)?"Please verify your email address before sharing a price.":/login_required|row-level security|permission denied|JWT/i.test(m)?"Please log in to share a price.":"Could not save. Please try again.";if(/daily_limit/.test(m))track("share_daily_limit");$("save").disabled=false;return}}
+D.unshift({x:false,j:row.job_month,t:row.trade,s:row.service,c:row.city,z:row.zip,p:row.price,y:row.kind,b:row.bedrooms!=null?row.bedrooms:null,ba:row.bathrooms!=null?row.bathrooms:null,d:Date.now()});
 tr=row.trade;tabs();buildSvc(row.service);$("city").value=row.city;render();
 track("price_submitted",{trade:row.trade,service:row.service,kind:row.kind});$("f-price").value="";$("save").disabled=false;$("dlg").close()};
 function qfs(){opts($("q-svc"),TR[$("q-trade").value]);$("q-size").hidden=$("q-trade").value!=="Cleaning"}
