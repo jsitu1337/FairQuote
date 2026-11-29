@@ -19,8 +19,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0
 .hero{padding:28px 0 20px}
 h1{font-size:clamp(30px,6vw,48px);line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}
 .hero p{color:var(--mut);font-size:18px;max-width:600px;margin:0}
-.banner{background:var(--acc2);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:16px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:20px 0 8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:20px 0 8px}
 .tab{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;font-size:14px;cursor:pointer}
 .tab.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}
@@ -55,15 +54,41 @@ textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid v
 .chk input{width:auto;margin-top:3px}
 .ok{text-align:center;padding:6px 0}.ok h2{margin:12px 0 6px}.badge{width:52px;height:52px;border-radius:50%;background:var(--acc2);color:var(--acc);display:grid;place-items:center;margin:0 auto;font-size:26px;font-weight:700}.steps{text-align:left;list-style:none;padding:0;margin:18px 0;display:grid;gap:12px}.steps li{display:flex;gap:12px;font-size:14px;align-items:flex-start}.steps b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font-size:12px}.tip{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--mut);text-align:left}.soon{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--acc);color:var(--on);border-radius:99px;padding:2px 9px;vertical-align:middle;margin-left:6px}
 .note{color:var(--mut);font-size:13px;margin:26px 0 40px}
+a.logo{color:var(--ink);text-decoration:none}
+.navr{display:flex;align-items:center;gap:20px}.nl{color:var(--mut);text-decoration:none;font-size:15px}.nl:hover{color:var(--ink)}
+@media (max-width:560px){.nl{display:none}}
+.card h2{margin:0 0 10px;font-size:22px;letter-spacing:-.01em}
+.prose p{margin:0 0 12px;color:var(--mut)}.prose p:last-child{margin:0}
+.prin{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.prin div{background:var(--bg);border-radius:12px;padding:14px}.prin b{display:block;margin-bottom:4px}.prin span{color:var(--mut);font-size:14px}
+.how{margin:0;padding-left:20px;color:var(--mut)}.how li{margin-bottom:8px}.how strong{color:var(--ink)}
+.foot{border-top:1px solid var(--line);margin-top:30px;padding:28px 0 40px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+.foot h4{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.foot a{display:block;color:var(--ink);text-decoration:none;font-size:14px;padding:3px 0}.foot a:hover{color:var(--acc)}
+.foot p{color:var(--mut);font-size:14px;margin:8px 0 0;max-width:340px}
+.fcopy{color:var(--mut);font-size:13px;margin-top:22px}
+.legal h3{margin:22px 0 6px;font-size:16px;color:var(--ink)}.legal h3:first-child{margin-top:0}
+.legal p,.legal li{color:var(--mut);font-size:15px}.legal ul{margin:6px 0 12px;padding-left:20px}.legal li{margin-bottom:5px}
+.legal a,.lnk{color:var(--acc)}.upd{color:var(--mut);font-size:14px;margin:0 0 4px}
+#who{font-size:14px;color:var(--mut);max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#adlg .code{letter-spacing:8px;font-size:24px;text-align:center;font-weight:600}
+.acts{display:flex;gap:10px;margin-top:14px;justify-content:flex-end;flex-wrap:wrap}
+.sm{font-size:13px;color:var(--mut);margin:12px 0 0}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;margin-top:14px}.gbtn:hover{border-color:var(--mut)}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px;margin:14px 0 0}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+@media (max-width:560px){.xs{display:none}#who{display:none}.navr{gap:10px}.navr .btn{padding:9px 12px;font-size:14px}}
+@media (max-width:640px){.fgrid{grid-template-columns:1fr 1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KCT2CDQX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="wrap">
-<nav><div class="logo">Fair<span>Quote</span></div><button class="btn" id="open">+ Share a price</button></nav>
+<nav><a class="logo" href="#/">Fair<span>Quote</span></a><div class="navr"><a class="nl" href="#about">About</a><a class="nl" href="#contact">Contact</a><span id="who" hidden></span><button class="btn ghost" id="loginBtn" type="button">Log in</button><button class="btn ghost" id="signupBtn" type="button">Sign up</button><button class="btn ghost" id="logoutBtn" type="button" hidden>Log out</button><button class="btn" id="open">+ Share<span class="xs"> a price</span></button></div></nav>
+<div id="v-home">
 <header class="hero">
 <h1>Know what it should cost before you say yes.</h1>
 <p>Real prices paid and charged for plumbing, HVAC, cleaning and more, shared anonymously by homeowners and pros.</p>
-<div class="banner" id="banner" hidden>Demo mode: add your Supabase URL and key in index.html to go live. Submissions here are not shared.</div>
 </header>
 <div class="tabs" id="tabs"></div>
 <div class="filters"><select id="svc"></select><input id="city" placeholder="Search city or ZIP code" autocomplete="off"><select id="fbed" hidden><option value="">Any bedrooms</option><option value="0">Studio</option><option value="1">1 bed</option><option value="2">2 beds</option><option value="3">3 beds</option><option value="4">4 beds</option><option value="5">5+ beds</option></select><select id="fbath" hidden><option value="">Any bathrooms</option><option value="1">1 bath</option><option value="2">2 baths</option><option value="3">3 baths</option><option value="4">4+ baths</option></select></div>
@@ -72,10 +97,182 @@ textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid v
 <section class="card"><div class="tw"><table><thead><tr><th>Service</th><th>City</th><th>Price</th><th>Type</th><th>Date</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <p class="note">Prices are self-reported and unverified. Use them as a guide, not a guarantee.</p>
 </div>
+<section id="v-about" hidden>
+<header class="hero"><h1>Everyone deserves to know what a job should cost.</h1><p>FairQuote helps individuals and families make informed decisions about the services they hire in their own neighborhood.</p></header>
+<div class="card prose"><h2>Why we exist</h2>
+<p>Most of us hire a plumber, cleaner or roofer only a few times a year. We rarely know what a fair price looks like, so we either take the first quote we get or overpay without realizing it.</p>
+<p>The idea behind FairQuote is simple: when neighbors share what they paid, everyone makes better decisions. Our goal is to put that local knowledge in one place, for every household, before they say yes to a quote.</p></div>
+<div class="card"><h2>How it works</h2>
+<ol class="how"><li><strong>Browse prices.</strong> Pick a trade and service, then search by city or ZIP code to see what people in your area paid.</li>
+<li><strong>Compare your quote.</strong> Check the median and typical range. A quote far above it is worth a second look.</li>
+<li><strong>Share what you paid.</strong> Add your own price anonymously. It takes under a minute and helps the next person.</li></ol></div>
+<div class="card"><h2>What we believe</h2>
+<div class="prin"><div><b>Informed people decide better</b><span>Knowing the going rate gives you the confidence to ask questions and negotiate.</span></div>
+<div><b>Local matters</b><span>Prices change from one neighborhood to the next, so we organize everything by city and ZIP code.</span></div>
+<div><b>Honest about the data</b><span>Prices are shared by real people and labeled as self-reported and unverified. Use them as a guide, not a guarantee.</span></div></div></div>
+<div class="card cta"><div><h3>Help your neighbors</h3><p>Know what you paid for a recent job? Sharing it takes under a minute.</p></div><button class="btn" id="aboutShare">Share a price</button></div>
+</section>
+<section id="v-contact" hidden>
+<header class="hero"><h1>Contact us</h1><p>Questions, feedback, or a business that wants to work with us? Send a message and we’ll reply by email.</p></header>
+<div class="card" id="cform">
+<div class="row"><div><label>Your name</label><input id="c-name" autocomplete="name"></div><div><label>Email</label><input id="c-email" type="email" autocomplete="email"></div></div>
+<label>What’s this about?</label><select id="c-topic"><option value="general">General question</option><option value="business">I’m a contractor or business owner</option><option value="price">Report a problem with a price</option><option value="press">Press or partnerships</option><option value="privacy">Privacy request (access or delete my data)</option></select>
+<label>Message</label><textarea id="c-msg" maxlength="2000" style="min-height:140px"></textarea>
+<div class="hp"><label>Website</label><input id="c-web" tabindex="-1" autocomplete="off"></div>
+<div class="err" id="cerr"></div>
+<button class="btn" id="csend" type="button" style="margin-top:8px">Send message</button>
+</div>
+<div class="card ok" id="cdone" hidden><div class="badge">✓</div><h2>Message sent</h2><p style="color:var(--mut);margin:0">Thanks for reaching out. We’ll reply to <b id="cmail"></b> as soon as we can.</p></div>
+</section>
+<section id="v-terms" hidden>
+<header class="hero"><h1>Terms of Service</h1><p class="upd">Effective November 28, 2026</p></header>
+<div class="card legal">
+<p>Welcome to FairQuote. These Terms of Service ("Terms") are an agreement between you and FairQuote ("FairQuote," "we," "us") that governs your use of this website and its features (the "Service"). By using the Service you agree to these Terms. If you do not agree, please do not use it.</p>
+
+<h3>1. What FairQuote is</h3>
+<p>FairQuote is an information service. It collects prices that people report paying or charging for home and trade services, such as plumbing, HVAC and cleaning, and shows summaries so you can see what jobs typically cost in your area. We also let you ask to be connected with local service providers.</p>
+<p>FairQuote is not a contractor, a broker or a party to any agreement between you and a service provider. We do not provide quotes, estimates, or professional, legal or financial advice.</p>
+
+<h3>2. Prices are self-reported and unverified</h3>
+<ul><li>Prices and details are submitted by users. We do not verify them, and they may be wrong, outdated or unrepresentative.</li>
+<li>Actual prices depend on the job, materials, timing, property and provider. A price outside the range shown can still be fair.</li>
+<li>Use the information as a general guide only. You are responsible for decisions about hiring or pricing, including getting your own written quotes.</li></ul>
+
+<h3>3. Eligibility and accounts</h3>
+<p>You must be at least 18 years old and able to form a binding contract to use the Service.</p>
+<p>You can create an account by verifying your email address with a one-time code and choosing a password, or by signing in with Google. You are responsible for keeping your password and your email account secure and for activity under your account. Tell us right away if you think someone else has accessed it. We may suspend or delete accounts that break these Terms.</p>
+
+<h3>4. Content you submit</h3>
+<p>When you share a price, send a quote request or message us, you are responsible for what you submit. You agree that:</p>
+<ul><li>what you submit is accurate to the best of your knowledge and based on a real job;</li>
+<li>you will not include names, addresses, phone numbers or other personal information of other people, or name specific businesses or individuals, in price reports;</li>
+<li>you will not submit anything unlawful, misleading, defamatory, harassing or that infringes anyone's rights.</li></ul>
+<p>You keep ownership of your submissions. You give FairQuote a worldwide, non-exclusive, perpetual, royalty-free license to use, store, reproduce, display, analyze, aggregate and publish your price reports (without your name or contact details), and to use your quote requests and messages as needed to run the Service. We may remove or edit any content at our discretion, including price reports that look inaccurate, duplicated or manipulated.</p>
+
+<h3>5. Acceptable use</h3>
+<p>You agree not to:</p>
+<ul><li>submit fake, inflated or deliberately misleading prices, or manipulate the data to favor or harm any business;</li>
+<li>scrape, crawl, copy in bulk or use automated tools to access the Service, or use its data to build a competing product or to train machine-learning models, without our written permission;</li>
+<li>send spam, or use quote requests or the contact form for anything other than a genuine purpose;</li>
+<li>probe, disrupt or attempt to gain unauthorized access to the Service or its systems;</li>
+<li>use the Service in violation of any law.</li></ul>
+
+<h3>6. Quote requests and service providers</h3>
+<p>If you submit a quote request, you ask us to share your job details and contact information with up to three local service providers who may contact you. Matching is being rolled out, so we may not be able to connect you right away, and we do not guarantee that any provider will respond, be available, or offer a particular price.</p>
+<p>Service providers are independent businesses. We do not employ, endorse or guarantee them, and we do not verify their licenses, insurance or work unless we say so. Any agreement you make with a provider is solely between you and that provider. You should check their license, insurance and references yourself before hiring.</p>
+
+<h3>7. Fees</h3>
+<p>The Service is currently free for consumers. We may introduce paid features for service providers in the future. We will post any additional terms before you are charged.</p>
+
+<h3>8. Our property</h3>
+<p>The Service, including its design, text, software and aggregated data, belongs to FairQuote or its licensors and is protected by law. We give you a limited, revocable, non-exclusive license to use the Service for your personal, non-commercial use. If you send us feedback or ideas, we may use them without obligation to you.</p>
+
+<h3>9. Third-party services and links</h3>
+<p>The Service relies on and may link to third-party services, such as hosting, email delivery and analytics. We do not control those services and are not responsible for them.</p>
+
+<h3>10. Disclaimer of warranties</h3>
+<p>The Service is provided "as is" and "as available." To the fullest extent allowed by law, we disclaim all warranties, express or implied, including accuracy, reliability, merchantability, fitness for a particular purpose and non-infringement. We do not warrant that the Service will be uninterrupted or error-free.</p>
+
+<h3>11. Limitation of liability</h3>
+<p>To the fullest extent allowed by law, FairQuote and its owners, officers and contractors will not be liable for any indirect, incidental, special, consequential or punitive damages, or for lost profits, data or goodwill, arising from your use of the Service, from any price information, or from your dealings with any service provider. Our total liability for any claim relating to the Service will not exceed $100. Some places do not allow these limits, so they may not apply to you in full.</p>
+
+<h3>12. Indemnification</h3>
+<p>You agree to defend and indemnify FairQuote against claims, losses and expenses (including reasonable legal fees) arising from your submissions, your misuse of the Service or your violation of these Terms.</p>
+
+<h3>13. Suspension and termination</h3>
+<p>We may suspend or block access to the Service at any time, including if we believe you have broken these Terms. You can stop using the Service at any time. Sections that by their nature should survive termination will survive.</p>
+
+<h3>14. Content removal and copyright</h3>
+<p>If you believe content on the Service is inaccurate, infringes your rights or should be removed, please tell us through the <a href="#contact">Contact page</a> with enough detail to find it. We will review the request and take action when appropriate.</p>
+
+<h3>15. Governing law and disputes</h3>
+<p>These Terms are governed by the laws of the State of California, without regard to its conflict-of-law rules. Any dispute will be brought in the state or federal courts located in Alameda County, California, and you consent to those courts' jurisdiction, unless the law requires otherwise.</p>
+
+<h3>16. Changes to these Terms</h3>
+<p>We may update these Terms from time to time. When we do, we will post the new version here and change the effective date. Continuing to use the Service after a change means you accept the updated Terms.</p>
+
+<h3>17. General</h3>
+<p>These Terms and our <a href="#privacy">Privacy Policy</a> are the entire agreement between you and FairQuote about the Service. If a part is found unenforceable, the rest stays in effect. Our failure to enforce a right is not a waiver of it. You may not assign these Terms without our consent; we may assign them as part of a business transfer.</p>
+
+<h3>18. Contact</h3>
+<p>Questions about these Terms? Reach us through our <a href="#contact">Contact page</a>.</p>
+</div>
+</section>
+<section id="v-privacy" hidden>
+<header class="hero"><h1>Privacy Policy</h1><p class="upd">Effective November 28, 2026</p></header>
+<div class="card legal">
+<p>This Privacy Policy explains what information FairQuote ("we," "us") collects when you use this website, how we use and share it, and the choices you have. By using the Service you agree to this policy and our <a href="#terms">Terms of Service</a>.</p>
+
+<h3>Summary</h3>
+<ul><li>Price reports are published without your name or contact details.</li>
+<li>If you send a quote request, we collect your contact details and job information so we can follow up and, with your consent, share them with up to three local service providers.</li>
+<li>We use analytics to understand how the site is used.</li>
+<li>You can ask us to access, correct or delete your information.</li></ul>
+
+<h3>1. Information we collect</h3>
+<p><b>Price reports.</b> The trade, service, city or ZIP code, price, whether you paid or charged it, bedroom and bathroom counts (for cleaning) and the time of submission. We do not ask for your name or email for price reports.</p>
+<p><b>Quote requests.</b> Your name, email address, phone number (optional), ZIP code and city, a description of your job, your timeline, bedroom and bathroom counts (for cleaning) and your consent.</p>
+<p><b>Messages to us.</b> Your name, email address, the topic and the message you send through the Contact page.</p>
+<p><b>Account information.</b> If you log in, we collect your email address and the times you log in. If you create a password, it is handled by our authentication provider and stored in hashed form; we cannot see it. If you choose to sign in with Google, we receive your email address and basic profile information (such as your name) from Google. To verify your email we send a 6-digit code. Codes are stored in hashed form, expire after 10 minutes and are removed shortly after use or expiry.</p>
+<p><b>Usage and device data.</b> Through Google Tag Manager and Google Analytics, we and Google may collect data such as pages viewed, buttons clicked, approximate location, device and browser type, and cookie or similar identifiers. Our hosting provider may also log technical information such as IP addresses. We send only general event details (for example, the trade or service you selected) to analytics. We do not send your name, email, phone number, ZIP code or message text.</p>
+
+<h3>2. How we use information</h3>
+<ul><li>to run the Service, including calculating and displaying price ranges;</li>
+<li>to create and secure your account, including emailing you verification codes;</li>
+<li>to respond to your messages and requests, including emailing you about your quote request;</li>
+<li>to connect you with local service providers when you ask us to, with your consent;</li>
+<li>to prevent spam, fraud and misuse and to keep the Service secure;</li>
+<li>to understand how the Service is used and to improve it;</li>
+<li>to comply with the law and enforce our Terms.</li></ul>
+
+<h3>3. How we share information</h3>
+<ul><li><b>Publicly:</b> price reports are shown with the service, city or ZIP code, price, type, bedroom and bathroom counts, and date. They are not shown with a name or contact details. Anonymity is not guaranteed, because details in a report could still identify you to someone who knows the job.</li>
+<li><b>Service providers you ask us to connect you with:</b> when you submit a quote request and agree, we may share your name, contact details and job information with up to three local providers so they can contact you.</li>
+<li><b>Our service providers:</b> companies that help us run the Service, such as database hosting (Supabase), website hosting (GitHub Pages), email delivery (Resend), and analytics and optional sign-in (Google). They may process information only to provide services to us.</li>
+<li><b>Legal and safety:</b> when we believe disclosure is required by law, or necessary to protect rights, safety or the security of the Service.</li>
+<li><b>Business transfers:</b> if FairQuote is involved in a merger, sale or similar transaction, information may be transferred as part of it.</li></ul>
+<p>We do not sell your personal information to data brokers or advertisers.</p>
+
+<h3>4. Cookies and analytics</h3>
+<p>We use Google Tag Manager and Google Analytics, which use cookies and similar technologies to measure use of the Service. You can block or delete cookies in your browser settings, and Google offers an opt-out browser add-on for Analytics. Blocking cookies will not stop the Service from working. We also store a small amount of data in your browser, such as a timer that limits how often forms can be submitted.</p>
+
+<h3>5. How long we keep information</h3>
+<ul><li>Price reports are kept as long as they are useful to the Service, since they do not contain your name or contact details.</li>
+<li>Quote requests and messages are kept as long as needed to respond and operate the Service, and generally no more than 24 months, unless we need to keep them longer to comply with the law or resolve a dispute.</li>
+<li>Account information is kept until you ask us to delete your account.</li>
+<li>Analytics data is kept according to the retention settings of our analytics account.</li></ul>
+
+<h3>6. Your choices and rights</h3>
+<p>You may ask us to tell you what personal information we hold about you, to correct it, or to delete it. Residents of California and some other places have additional rights under local privacy laws, including to know what personal information we collect and to request deletion. We will not discriminate against you for using these rights. To make a request, use the <a href="#contact">Contact page</a> and choose "Privacy request." We may need to verify your identity, for example by confirming the email address you used. You can also withdraw your consent to sharing a quote request with providers by contacting us before it is shared.</p>
+<p>Because price reports contain no name or contact information, we may not be able to identify which reports are yours.</p>
+
+<h3>7. Security</h3>
+<p>We use reasonable safeguards, including access controls on our database so that quote requests and messages cannot be read from the public website. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.</p>
+
+<h3>8. Children</h3>
+<p>The Service is for adults, and we do not knowingly collect personal information from anyone under 18. If you believe a child has sent us information, please contact us and we will delete it.</p>
+
+<h3>9. International use</h3>
+<p>The Service is operated in the United States and your information is processed and stored in the United States. If you use the Service from another country, you understand that your information will be transferred to the United States.</p>
+
+<h3>10. Changes to this policy</h3>
+<p>We may update this policy from time to time. We will post the new version here and update the effective date. If we make material changes, we will give additional notice where appropriate.</p>
+
+<h3>11. Contact</h3>
+<p>Questions about this policy or your information? Reach us through the <a href="#contact">Contact page</a>.</p>
+</div>
+</section>
+<footer class="foot"><div class="fgrid">
+<div><a class="logo" href="#/" style="font-size:20px;font-weight:800">Fair<span>Quote</span></a><p>Real prices from real neighbors, so you know what a fair quote looks like before you say yes.</p></div>
+<div><h4>Explore</h4><a href="#/">Browse prices</a><a href="#" id="fShare">Share a price</a><a href="#" id="fQuote">Get quotes</a></div>
+<div><h4>Company</h4><a href="#about">About us</a><a href="#contact">Contact us</a></div>
+<div><h4>Legal</h4><a href="#terms">Terms of Service</a><a href="#privacy">Privacy Policy</a></div>
+</div><div class="fcopy">© 2026 FairQuote. Prices are self-reported and unverified.</div></footer>
+</div>
 
 <dialog id="dlg">
 <h2 style="margin:0 0 4px">Share a price</h2>
-<p style="margin:0;color:var(--mut);font-size:14px">Anonymous. Please don't include names or addresses.</p>
+<p style="margin:0;color:var(--mut);font-size:14px">Shown anonymously. Please don't include names or addresses. You can share one price per day.</p>
 <label>Trade</label><select id="f-trade"></select>
 <label>Service</label><select id="f-svc"></select>
 <div class="row" id="f-size" hidden><div><label>Bedrooms</label><select id="f-bed"><option value="0">Studio</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div><div><label>Bathrooms</label><select id="f-bath"><option value="1">1</option><option value="1.5">1.5</option><option value="2">2</option><option value="2.5">2.5</option><option value="3">3</option><option value="3.5">3.5</option><option value="4">4</option><option value="5">5</option></select></div></div>
@@ -83,6 +280,7 @@ textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid v
 <div><label>Price (USD)</label><input id="f-price" type="number" min="1" max="200000" inputmode="numeric" placeholder="450"></div></div>
 <label>I was…</label><select id="f-type"><option>Paid</option><option>Charged</option></select>
 <div class="hp"><label>Website</label><input id="f-web" tabindex="-1" autocomplete="off"></div>
+<p style="margin:12px 0 0;font-size:12px;color:var(--mut)">By submitting, you agree to our <a class="lnk dl" href="#terms">Terms</a> and <a class="lnk dl" href="#privacy">Privacy Policy</a>.</p>
 <div class="err" id="err"></div>
 <div style="display:flex;gap:10px;margin-top:10px;justify-content:flex-end">
 <button class="btn ghost" id="cancel" type="button">Cancel</button><button class="btn" id="save" type="button">Submit</button></div>
@@ -100,7 +298,7 @@ textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid v
 <div class="row"><div><label>Your name</label><input id="q-name" autocomplete="name"></div><div><label>Phone (optional)</label><input id="q-phone" type="tel" autocomplete="tel"></div></div>
 <label>Email</label><input id="q-email" type="email" autocomplete="email" placeholder="you@email.com">
 <div class="hp"><label>Website</label><input id="q-web" tabindex="-1" autocomplete="off"></div>
-<label class="chk"><input type="checkbox" id="q-ok"><span>I agree to FairQuote saving my details and contacting me about my request. My job details may be shared with up to 3 local pros.</span></label>
+<label class="chk"><input type="checkbox" id="q-ok"><span>I agree to FairQuote saving my details and contacting me about my request, and that my job details may be shared with up to 3 local pros. See the <a class="lnk dl" href="#privacy">Privacy Policy</a>.</span></label>
 <div class="err" id="qerr"></div>
 <div style="display:flex;gap:10px;margin-top:10px;justify-content:flex-end"><button class="btn ghost" id="qcancel" type="button">Cancel</button><button class="btn" id="qsend" type="button">Send request</button></div>
 </div>
@@ -118,11 +316,63 @@ textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid v
 </div>
 </dialog>
 
+<dialog id="adlg">
+<div id="a1">
+<h2 style="margin:0 0 4px" id="a-title">Log in</h2>
+<p style="margin:0;color:var(--mut);font-size:14px" id="a-sub"></p>
+<button class="gbtn" id="a-google" type="button" hidden><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span id="a-gtxt">Continue with Google</span></button>
+<div class="or" id="a-or" hidden>or use your email</div>
+<label>Email</label><input id="a-email" type="email" autocomplete="email" placeholder="you@email.com">
+<div id="a-pwrow2" hidden><label>Create a password</label><input id="a-pw3" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+<div id="a-pwrow" hidden><label>Password</label><input id="a-pw" type="password" autocomplete="current-password"><p class="sm" style="margin-top:8px"><a href="#" class="lnk" id="a-forgot">Forgot password?</a></p></div>
+<p class="sm">By continuing, you agree to our <a class="lnk dl" href="#terms">Terms</a> and <a class="lnk dl" href="#privacy">Privacy Policy</a>.</p>
+<div class="err" id="aerr1"></div>
+<div class="acts"><button class="btn ghost" id="acancel" type="button">Cancel</button><button class="btn" id="asend" type="button">Send code</button></div>
+<p class="sm" id="a-switch" style="text-align:center"></p>
+</div>
+<div id="a2" hidden>
+<h2 style="margin:0 0 4px">Check your email</h2>
+<p style="margin:0;color:var(--mut);font-size:14px">We sent a 6-digit code to <b id="a-sent"></b>. It expires in 10 minutes.</p>
+<label>Verification code</label><input id="a-code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······">
+<div class="err" id="aerr2"></div>
+<div class="acts"><button class="btn ghost" id="aback" type="button">Use a different email</button><button class="btn" id="averify" type="button">Verify</button></div>
+<p class="sm"><a href="#" class="lnk" id="aresend" hidden>Resend code</a><span id="acd"></span></p>
+<p class="sm">Can’t find it? Check your spam folder.</p>
+</div>
+<div id="a3" hidden>
+<h2 style="margin:0 0 4px" id="a3-title">Create a password</h2>
+<p style="margin:0;color:var(--mut);font-size:14px">You’ll use it with your email to log in next time, so you won’t need a code each time. At least 8 characters.</p>
+<label>Password</label><input id="a-pw2" type="password" autocomplete="new-password">
+<div class="err" id="aerr3"></div>
+<div class="acts"><button class="btn" id="apwsave" type="button">Save password</button></div>
+</div>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 /* ====== 1. PASTE YOUR SUPABASE VALUES HERE (Project Settings → API) ====== */
 var SUPABASE_URL = "https://tkinynnqtnxaramxbsgv.supabase.co";
 var SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRraW55bm5xdG54YXJhbXhic2d2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTMwNTYsImV4cCI6MjExMTQ4OTA1Nn0.jUS6zR4jdc5SE_o0l4RrTfgaFnUhao4_EgUYrqWEQPY"; // anon (public) key, safe in the browser because of RLS
+
+/* ====== 2. GOOGLE TAG MANAGER container ID ====== */
+var GTM_ID = "GTM-KCT2CDQX";
+/* ================================================ */
+/* ====== 2b. GOOGLE ANALYTICS 4 measurement ID (sent directly; do not also add a GA4 tag in GTM or visits count twice) ====== */
+var GA4_ID = "G-E07204L0E1";
+var GA_ON = /^GTM-[A-Z0-9]{4,}$/.test(GTM_ID), GA4_ON = /^G-[A-Z0-9]{6,}$/.test(GA4_ID);
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+function track(name, params){ try{ if(GA4_ON) gtag("event", name, params || {}); if(!GA_ON) return; var o = {event: name}; for(var k in (params||{})) o[k] = params[k]; dataLayer.push(o); }catch(e){} }
+if(GA4_ON){
+  gtag("js", new Date()); gtag("config", GA4_ID);
+  var g4 = document.createElement("script"); g4.async = true;
+  g4.src = "https://www.googletagmanager.com/gtag/js?id=" + GA4_ID; document.head.appendChild(g4);
+}
+if(GA_ON){
+  dataLayer.push({"gtm.start": new Date().getTime(), event: "gtm.js"});
+  var gs = document.createElement("script"); gs.async = true;
+  gs.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID; document.head.appendChild(gs);
+}
 /* ======================================================================== */
 
 var db = null;
@@ -142,7 +392,6 @@ Windows:["Exterior window cleaning","Interior + exterior cleaning","Window repla
 "Junk Removal":["Single item pickup","Half truckload","Full truckload","Garage or storage cleanout"],
 "Tree Services":["Tree trimming","Tree removal","Stump grinding","Storm cleanup"],
 "Pool Cleaning":["Weekly pool service (monthly)","One-time deep clean","Pool equipment repair","Green pool recovery"]};
-var DEMO=[["Plumbing","Water heater install","Oakland","94607",1850,"Paid"],["HVAC","AC tune-up","Oakland","94607",140,"Paid"],["Cleaning","Standard home clean","Oakland","94607",170,"Paid",2,1],["Cleaning","Standard home clean","San Jose","95112",240,"Paid",3,2],["Cleaning","Deep clean","Fresno","93721",260,"Charged",3,2],["Pest Control","General pest treatment","Oakland","94607",120,"Paid"],["Tree Services","Tree removal","San Jose","95112",1400,"Paid"],["Pool Cleaning","Weekly pool service (monthly)","San Diego","92101",140,"Charged"]];
 var ZM={"Oakland":"94607","San Jose":"95112","Sacramento":"95814","Fresno":"93721","San Diego":"92101","Alameda":"94501"},ZC={};
 for(var k in ZM)ZC[ZM[k]]=k;
 var D=[],tr="Plumbing";
@@ -151,8 +400,12 @@ var money=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 function q(a,f){var s=a.slice().sort(function(x,y){return x-y}),k=(s.length-1)*f,lo=Math.floor(k),hi=Math.ceil(k);return s[lo]+(s[hi]-s[lo])*(k-lo)}
 function opts(el,list,first){el.innerHTML=(first?'<option value="">'+first+'</option>':'')+list.map(function(x){return'<option>'+esc(x)+'</option>'}).join('')}
+function tradeOf(sv){for(var t in TR){if(TR[t].indexOf(sv)>-1)return t}return""}
+function buildSvc(sel){var h='<option value="">All '+esc(tr)+' services</option>';
+Object.keys(TR).forEach(function(t){h+='<optgroup label="'+esc(t)+'">'+TR[t].map(function(x){return'<option value="'+esc(x)+'">'+esc(x)+'</option>'}).join('')+'</optgroup>'});
+$("svc").innerHTML=h;$("svc").value=sel||""}
 function tabs(){var cl=tr==="Cleaning";$("fbed").hidden=$("fbath").hidden=!cl;if(!cl){$("fbed").value="";$("fbath").value=""}$("tabs").innerHTML=Object.keys(TR).map(function(t){return'<button class="tab'+(t===tr?' on':'')+'" data-t="'+t+'">'+t+'</button>'}).join('');
-document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){tr=b.dataset.t;opts($("svc"),TR[tr],"All services");render();tabs()}})}
+document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){tr=b.dataset.t;track("trade_selected",{trade:tr});buildSvc("");render();tabs()}})}
 function render(){
 var sv=$("svc").value,ct=$("city").value.trim().toLowerCase(),fb=tr==="Cleaning"?$("fbed").value:"",fa=tr==="Cleaning"?$("fbath").value:"";
 var L=D.filter(function(r){return r.t===tr&&(!sv||r.s===sv)&&(!ct||r.c.toLowerCase().indexOf(ct)>-1||(r.z&&r.z.indexOf(ct)===0))&&(!fb||(fb==="5"?r.b>=5:r.b===+fb))&&(!fa||(fa==="4"?Math.floor(r.ba)>=4:Math.floor(r.ba)===+fa))}).sort(function(a,b){return b.d-a.d});
@@ -165,22 +418,25 @@ $("summary").innerHTML='<div class="stats"><div class="stat"><small>Median</smal
 $("rows").innerHTML=L.map(function(r){return'<tr><td>'+esc(r.s)+(r.b!=null?' <span style="color:var(--mut)">'+(r.b===0?'Studio':r.b+' bd')+' / '+r.ba+' ba</span>':'')+'</td><td>'+esc(r.c)+(r.z?' <span style="color:var(--mut)">'+esc(r.z)+'</span>':'')+'</td><td class="p">'+money(r.p)+'</td><td><span class="tag'+(r.y==="Charged"?' c':'')+'">'+esc(r.y)+'</span></td><td>'+new Date(r.d).toLocaleDateString("en-US",{month:"short",day:"numeric"})+'</td></tr>'}).join("")}
 
 async function load(){
-if(!db){$("banner").hidden=false;D=DEMO.map(function(r,i){return{t:r[0],s:r[1],c:r[2],z:r[3],p:r[4],y:r[5],b:r[6]==null?null:r[6],ba:r[7]==null?null:r[7],d:Date.now()-(i*3+2)*864e5}});render();return}
+if(!db){$("summary").innerHTML='<div class="empty">Prices are unavailable right now. Please try again later.</div>';return}
 var res=await db.from("reports").select("trade,service,city,zip,price,kind,bedrooms,bathrooms,created_at").order("created_at",{ascending:false}).limit(2000);
 if(res.error){$("summary").innerHTML='<div class="empty">Could not load prices right now. Please try again later.</div>';return}
 D=res.data.map(function(r){return{t:r.trade,s:r.service,c:r.city,z:r.zip,p:Number(r.price),y:r.kind,b:r.bedrooms,ba:r.bathrooms==null?null:Number(r.bathrooms),d:new Date(r.created_at).getTime()}});render()}
 
-$("svc").onchange=render;$("city").oninput=render;$("fbed").onchange=render;$("fbath").onchange=render;
+$("svc").onchange=function(){var v=$("svc").value,t=v?tradeOf(v):"";if(t&&t!==tr){tr=t;tabs();buildSvc(v)}render()};$("city").oninput=render;$("fbed").onchange=render;$("fbath").onchange=render;
 opts($("f-trade"),Object.keys(TR));
 function fs(){opts($("f-svc"),TR[$("f-trade").value]);$("f-size").hidden=$("f-trade").value!=="Cleaning"}
 $("f-trade").onchange=fs;fs();
-$("open").onclick=function(){$("f-trade").value=tr;fs();$("err").textContent="";$("dlg").showModal()};
+var curUser=null,wantShare=false;
+function openShare(){$("f-trade").value=tr;fs();$("err").textContent="";$("dlg").showModal()}
+$("open").onclick=function(){
+if(db&&!curUser){wantShare=true;track("share_login_required");openAuth("signup");$("a-sub").textContent="Log in or create a free account to share a price. We ask for this to keep the prices real. Your name is never shown.";return}
+openShare()};
 $("cancel").onclick=function(){$("dlg").close()};
 $("save").onclick=async function(){
 var err=$("err");err.textContent="";
 if($("f-web").value){$("dlg").close();return}  /* honeypot: bots fill this */
-var last=0;try{last=+localStorage.getItem("fq_last")||0}catch(e){}
-if(Date.now()-last<60000){err.textContent="Please wait a minute before submitting another price.";return}
+if(db&&!curUser){$("dlg").close();wantShare=true;openAuth("login");return}
 var p=parseFloat($("f-price").value),c=$("f-city").value.trim();
 if(!(p>=1&&p<=200000)||!c){err.textContent="Please add a city or ZIP code and a price (1–200,000).";return}
 var z=null;
@@ -188,14 +444,13 @@ if(/^\d{5}$/.test(c)){z=c;c=ZC[z]||("ZIP "+z)}else{c=c.replace(/\b\w/g,function(
 var row={trade:$("f-trade").value,service:$("f-svc").value,city:c,zip:z,price:p,kind:$("f-type").value};
 if(row.trade==="Cleaning"){row.bedrooms=+$("f-bed").value;row.bathrooms=+$("f-bath").value}
 $("save").disabled=true;
-if(db){var r=await db.from("reports").insert(row);if(r.error){err.textContent="Could not save. Please try again.";$("save").disabled=false;return}}
-try{localStorage.setItem("fq_last",String(Date.now()))}catch(e){}
+if(db){var r=await db.from("reports").insert(row);if(r.error){var m=r.error.message||"";err.textContent=/daily_limit/.test(m)?"You've already shared a price in the last 24 hours. Come back tomorrow to share another.":/verify_required/.test(m)?"Please verify your email address before sharing a price.":/login_required|row-level security|permission denied|JWT/i.test(m)?"Please log in to share a price.":"Could not save. Please try again.";if(/daily_limit/.test(m))track("share_daily_limit");$("save").disabled=false;return}}
 D.unshift({t:row.trade,s:row.service,c:row.city,z:row.zip,p:row.price,y:row.kind,b:row.bedrooms!=null?row.bedrooms:null,ba:row.bathrooms!=null?row.bathrooms:null,d:Date.now()});
-tr=row.trade;tabs();opts($("svc"),TR[tr],"All services");$("svc").value=row.service;$("city").value=row.city;render();
-$("f-price").value="";$("save").disabled=false;$("dlg").close()};
+tr=row.trade;tabs();buildSvc(row.service);$("city").value=row.city;render();
+track("price_submitted",{trade:row.trade,service:row.service,kind:row.kind});$("f-price").value="";$("save").disabled=false;$("dlg").close()};
 function qfs(){opts($("q-svc"),TR[$("q-trade").value]);$("q-size").hidden=$("q-trade").value!=="Cleaning"}
 opts($("q-trade"),Object.keys(TR));$("q-trade").onchange=qfs;qfs();
-$("ctaBtn").onclick=function(){
+$("ctaBtn").onclick=function(){track("quote_form_opened",{trade:tr});
 $("q-trade").value=tr;qfs();if($("svc").value)$("q-svc").value=$("svc").value;
 var c=$("city").value.trim();if(/^\d{5}$/.test(c))$("q-zip").value=c;
 $("qform").hidden=false;$("qdone").hidden=true;$("qerr").textContent="";$("qdlg").showModal()};
@@ -217,9 +472,121 @@ if(row.trade==="Cleaning"){row.bedrooms=+$("q-bed").value;row.bathrooms=+$("q-ba
 $("qsend").disabled=true;
 if(db){var r=await db.from("leads").insert(row);if(r.error){e.textContent="Could not send. Please try again.";$("qsend").disabled=false;return}}
 try{localStorage.setItem("fq_lastq",String(Date.now()))}catch(x){}
-$("qmail").textContent=email;$("qz").textContent=zip;$("qform").hidden=true;$("qdone").hidden=false;$("qsend").disabled=false;
+track("quote_requested",{trade:row.trade,service:row.service,timeline:row.timeline});$("qmail").textContent=email;$("qz").textContent=zip;$("qform").hidden=true;$("qdone").hidden=false;$("qsend").disabled=false;
 ["q-det","q-name","q-email","q-phone"].forEach(function(i){$(i).value=""});$("q-ok").checked=false};
-tabs();opts($("svc"),TR[tr],"All services");load();
+/* ---------- accounts: email + 6-digit code ---------- */
+function aerr(n,m){$("aerr"+n).textContent=m||""}
+async function authCall(body){
+if(!db)return{ok:false,j:{error:"Login isn’t available right now."}};
+try{var r=await fetch(SUPABASE_URL+"/functions/v1/auth-code",{method:"POST",headers:{"Content-Type":"application/json",apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY},body:JSON.stringify(body)});
+var j={};try{j=await r.json()}catch(x){}return{ok:r.ok,j:j}}catch(x){return{ok:false,j:{error:"Network error. Please try again."}}}}
+var acdT=null;
+function cooldown(){var n=30,l=$("aresend"),c=$("acd");l.hidden=true;c.textContent="You can request a new code in "+n+"s";clearInterval(acdT);
+acdT=setInterval(function(){n--;if(n<=0){clearInterval(acdT);c.textContent="";l.hidden=false}else c.textContent="You can request a new code in "+n+"s"},1000)}
+var amode="login",pendingPw="";
+function openAuth(m){amode=m;var li=m==="login",rs=m==="reset";
+$("a-title").textContent=li?"Log in":rs?"Reset your password":"Create your account";
+$("a-sub").textContent=li?"Welcome back. Enter your email and password.":rs?"Enter your email and we’ll send you a 6-digit code. You’ll then choose a new password.":"Choose a password, then we’ll email you a 6-digit code to confirm your email.";
+$("a-gtxt").textContent=li?"Log in with Google":"Sign up with Google";
+$("a-pwrow").hidden=!li;$("a-pwrow2").hidden=m!=="signup";$("asend").textContent=li?"Log in":"Send code";
+var g=gOn&&!rs;$("a-google").hidden=!g;$("a-or").hidden=!g;
+$("a-switch").innerHTML=li?'New to FairQuote? <a href="#" class="lnk" id="a-sw">Sign up</a>':rs?'Remembered it? <a href="#" class="lnk" id="a-sw">Back to log in</a>':'Already have an account? <a href="#" class="lnk" id="a-sw">Log in</a>';
+$("a-sw").onclick=function(e){e.preventDefault();openAuth(li?"signup":"login")};
+$("a1").hidden=false;$("a2").hidden=true;$("a3").hidden=true;aerr(1);if(!$("adlg").open)$("adlg").showModal();$("a-email").focus()}
+var gOn=false;
+if(db){fetch(SUPABASE_URL+"/auth/v1/settings",{headers:{apikey:SUPABASE_KEY}}).then(function(r){return r.json()}).then(function(j){gOn=!!(j&&j.external&&j.external.google);$("a-google").hidden=!(gOn&&amode!=="reset");$("a-or").hidden=!(gOn&&amode!=="reset")}).catch(function(){})}
+$("a-google").onclick=async function(){track("login_google_click",{mode:amode});aerr(1);
+var r=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
+if(r.error)aerr(1,"Google sign-in isn’t available right now.")};
+async function sendCode(){
+var email=$("a-email").value.trim().toLowerCase();
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){aerr(1,"Please enter a valid email address.");return}
+if(amode==="signup"){var pw3=$("a-pw3").value;if(pw3.length<8){aerr(1,"Choose a password with at least 8 characters.");return}pendingPw=pw3}
+aerr(1);$("asend").disabled=true;
+var r=await authCall({action:"send",mode:amode,email:email});
+$("asend").disabled=false;
+if(!r.ok){aerr(1,r.j.error||"Could not send the code.");return}
+$("a-sent").textContent=email;$("a1").hidden=true;$("a2").hidden=false;$("a-code").value="";aerr(2);cooldown();$("a-code").focus();track("login_code_sent")}
+async function doLogin(){
+var email=$("a-email").value.trim().toLowerCase(),pw=$("a-pw").value;
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){aerr(1,"Please enter a valid email address.");return}
+if(!pw){aerr(1,"Please enter your password.");return}
+if(!db){aerr(1,"Login isn’t available right now.");return}
+aerr(1);$("asend").disabled=true;
+var r=await db.auth.signInWithPassword({email:email,password:pw});
+$("asend").disabled=false;
+if(r.error){aerr(1,"Incorrect email or password. If you haven’t set a password yet, use “Forgot password?”.");return}
+track("login_success");$("a-pw").value="";$("adlg").close()}
+function submitA1(){if(amode==="login")doLogin();else sendCode()}
+async function savePassword(){
+var pw=$("a-pw2").value;
+if(pw.length<8){aerr(3,"Use at least 8 characters.");return}
+aerr(3);$("apwsave").disabled=true;
+var r=await db.auth.updateUser({password:pw});
+$("apwsave").disabled=false;
+if(r.error){aerr(3,r.error.message||"Could not save the password. Please try again.");return}
+track("password_set",{mode:amode});$("a-pw2").value="";$("adlg").close()}
+async function verifyCode(){
+var email=$("a-sent").textContent,code=$("a-code").value.replace(/\D/g,"");
+if(code.length!==6){aerr(2,"Enter the 6-digit code from your email.");return}
+aerr(2);$("averify").disabled=true;
+var r=await authCall({action:"verify",email:email,code:code});
+if(!r.ok){$("averify").disabled=false;aerr(2,r.j.error||"Could not verify the code.");return}
+var v=await db.auth.verifyOtp({token_hash:r.j.token_hash,type:r.j.type||"magiclink"});
+$("averify").disabled=false;
+if(v.error){aerr(2,"Could not log you in. Please request a new code.");return}
+track("login_success");
+if(amode==="signup"&&pendingPw){var pw=pendingPw;pendingPw="";var u=await db.auth.updateUser({password:pw});
+if(!u.error){track("password_set",{mode:"signup"});$("a-pw3").value="";$("adlg").close();return}
+$("a3-title").textContent="Create a password";$("a2").hidden=true;$("a3").hidden=false;aerr(3,u.error.message||"Please choose a password to finish.");$("a-pw2").value="";$("a-pw2").focus();return}
+if(amode==="signup"||amode==="reset"){$("a3-title").textContent=amode==="reset"?"Set a new password":"Create a password";$("a2").hidden=true;$("a3").hidden=false;aerr(3);$("a-pw2").value="";$("a-pw2").focus()}else $("adlg").close()}
+$("loginBtn").onclick=function(){openAuth("login")};
+$("signupBtn").onclick=function(){openAuth("signup")};
+$("adlg").addEventListener("close",function(){var w=wantShare;wantShare=false;if(w&&curUser)openShare()});
+$("acancel").onclick=function(){wantShare=false;pendingPw="";$("a-pw3").value="";$("adlg").close()};
+$("asend").onclick=submitA1;
+$("a-email").addEventListener("keydown",function(e){if(e.key==="Enter")submitA1()});
+$("a-pw").addEventListener("keydown",function(e){if(e.key==="Enter")doLogin()});
+$("a-pw3").addEventListener("keydown",function(e){if(e.key==="Enter")submitA1()});
+$("a-pw2").addEventListener("keydown",function(e){if(e.key==="Enter")savePassword()});
+$("apwsave").onclick=savePassword;
+$("a-forgot").onclick=function(e){e.preventDefault();openAuth("reset")};
+$("averify").onclick=verifyCode;
+$("a-code").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,6);if(this.value.length===6)verifyCode()});
+$("aback").onclick=function(){clearInterval(acdT);$("a2").hidden=true;$("a1").hidden=false;aerr(1)};
+$("aresend").onclick=async function(e){e.preventDefault();aerr(2);var r=await authCall({action:"send",mode:amode,email:$("a-sent").textContent});if(!r.ok){aerr(2,r.j.error||"Could not resend the code.");return}cooldown()};
+$("logoutBtn").onclick=async function(){if(db)await db.auth.signOut()};
+function setUser(u){
+var prev=$("who").textContent,li=!!u;curUser=u||null;
+$("loginBtn").hidden=li;$("signupBtn").hidden=li;$("logoutBtn").hidden=!li;$("who").hidden=!li;
+if(li){$("who").textContent=u.email;if(!$("q-email").value)$("q-email").value=u.email;if(!$("c-email").value)$("c-email").value=u.email}
+else{if(prev){if($("q-email").value===prev)$("q-email").value="";if($("c-email").value===prev)$("c-email").value=""}$("who").textContent=""}}
+if(db){db.auth.getSession().then(function(r){setUser(r.data&&r.data.session&&r.data.session.user)});db.auth.onAuthStateChange(function(ev,sess){setUser(sess&&sess.user)})}
+function route(){var h=location.hash.replace("#","");var v=(h==="about"||h==="contact"||h==="terms"||h==="privacy")?h:"home";
+["home","about","contact","terms","privacy"].forEach(function(n){$("v-"+n).hidden=n!==v});
+document.title={about:"About us – FairQuote",contact:"Contact us – FairQuote",terms:"Terms of Service – FairQuote",privacy:"Privacy Policy – FairQuote"}[v]||"FairQuote – Know the price before you say yes";
+window.scrollTo(0,0);if(window.__routed)track("virtual_pageview",{page_title:document.title,page_location:location.href,page_path:"/"+(v==="home"?"":v)});window.__routed=true}
+window.addEventListener("hashchange",route);
+document.querySelectorAll("a.dl").forEach(function(a){a.addEventListener("click",function(){var d=a.closest("dialog");if(d)d.close()})});
+$("fShare").onclick=function(e){e.preventDefault();$("open").onclick()};
+$("fQuote").onclick=function(e){e.preventDefault();$("ctaBtn").onclick()};
+$("aboutShare").onclick=function(){$("open").onclick()};
+$("csend").onclick=async function(){var e=$("cerr");e.textContent="";
+if($("c-web").value)return;
+var last=0;try{last=+localStorage.getItem("fq_lastc")||0}catch(x){}
+if(Date.now()-last<60000){e.textContent="You just sent a message. Please wait a minute.";return}
+var name=$("c-name").value.trim(),email=$("c-email").value.trim(),msg=$("c-msg").value.trim();
+if(name.length<2){e.textContent="Please enter your name.";return}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){e.textContent="Please enter a valid email address.";return}
+if(msg.length<10){e.textContent="Please write a short message (at least 10 characters).";return}
+var row={name:name,email:email,topic:$("c-topic").value,message:msg};
+$("csend").disabled=true;
+if(db){var r=await db.from("contact_messages").insert(row);if(r.error){e.textContent="Could not send. Please try again.";$("csend").disabled=false;return}}
+try{localStorage.setItem("fq_lastc",String(Date.now()))}catch(x){}
+track("contact_submitted",{topic:row.topic});$("cmail").textContent=email;$("cform").hidden=true;$("cdone").hidden=false;$("csend").disabled=false;
+["c-name","c-email","c-msg"].forEach(function(i){$(i).value=""})};
+route();
+tabs();buildSvc("");load();
 </script>
 </body>
 </html>
