@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FairQuote – Know the price before you say yes</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f7f6f2;--card:#fff;--ink:#1c2321;--mut:#667069;--line:#e3e1d9;--acc:#0f7a5c;--acc2:#e8f4ef;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#121715;--card:#1b221f;--ink:#eef2ef;--mut:#9aa7a0;--line:#2c3631;--acc:#3ccf9f;--acc2:#18332a;--on:#0b1410}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em}.logo span{color:var(--acc)}
+.btn{background:var(--acc);color:var(--on);border:0;border-radius:10px;padding:10px 18px;font-weight:600;font-size:15px;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{padding:28px 0 20px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}
+.hero p{color:var(--mut);font-size:18px;max-width:600px;margin:0}
+.banner{background:var(--acc2);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:16px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:20px 0 8px}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;font-size:14px;cursor:pointer}
+.tab.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}
+select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.filters select,.filters input{flex:1 1 180px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+.stat small{color:var(--mut);display:block;font-size:13px}.stat b{font-size:30px;letter-spacing:-.02em}
+.range{position:relative;height:14px;background:var(--line);border-radius:99px;margin:26px 0 8px}
+.range i{position:absolute;top:0;bottom:0;background:var(--acc);border-radius:99px;opacity:.85}
+.range u{position:absolute;top:-5px;width:3px;height:24px;background:var(--ink);border-radius:2px}
+.lab{display:flex;justify-content:space-between;color:var(--mut);font-size:13px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);font-size:15px}
+td.p{font-weight:700;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;border-radius:99px;padding:2px 10px;background:var(--acc2);color:var(--acc)}
+.tag.c{background:transparent;border:1px solid var(--line);color:var(--mut)}
+.empty{color:var(--mut);padding:20px 0;text-align:center}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:24px;width:min(460px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+dialog select,dialog input{width:100%}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.err{color:#c0392b;font-size:13px;min-height:18px;margin-top:10px}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.note{color:var(--mut);font-size:13px;margin:26px 0 40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">Fair<span>Quote</span></div><button class="btn" id="open">+ Share a price</button></nav>
+<header class="hero">
+<h1>Know what it should cost before you say yes.</h1>
+<p>Real prices paid and charged for plumbing, HVAC, cleaning and more, shared anonymously by homeowners and pros.</p>
+<div class="banner" id="banner" hidden>Demo mode: add your Supabase URL and key in index.html to go live. Submissions here are not shared.</div>
+</header>
+<div class="tabs" id="tabs"></div>
+<div class="filters"><select id="svc"></select><input id="city" placeholder="Search city or ZIP code" autocomplete="off"></div>
+<section class="card" id="summary"></section>
+<section class="card"><div class="tw"><table><thead><tr><th>Service</th><th>City</th><th>Price</th><th>Type</th><th>Date</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<p class="note">Prices are self-reported and unverified. Use them as a guide, not a guarantee.</p>
+</div>
+
+<dialog id="dlg">
+<h2 style="margin:0 0 4px">Share a price</h2>
+<p style="margin:0;color:var(--mut);font-size:14px">Anonymous. Please don't include names or addresses.</p>
+<label>Trade</label><select id="f-trade"></select>
+<label>Service</label><select id="f-svc"></select>
+<div class="row"><div><label>City or ZIP code</label><input id="f-city" placeholder="Oakland or 94607"></div>
+<div><label>Price (USD)</label><input id="f-price" type="number" min="1" max="200000" inputmode="numeric" placeholder="450"></div></div>
+<label>I was…</label><select id="f-type"><option>Paid</option><option>Charged</option></select>
+<div class="hp"><label>Website</label><input id="f-web" tabindex="-1" autocomplete="off"></div>
+<div class="err" id="err"></div>
+<div style="display:flex;gap:10px;margin-top:10px;justify-content:flex-end">
+<button class="btn ghost" id="cancel" type="button">Cancel</button><button class="btn" id="save" type="button">Submit</button></div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ====== 1. PASTE YOUR SUPABASE VALUES HERE (Project Settings → API) ====== */
+var SUPABASE_URL = "https://tkinynnqtnxaramxbsgv.supabase.co";
+var SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRraW55bm5xdG54YXJhbXhic2d2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTMwNTYsImV4cCI6MjExMTQ4OTA1Nn0.jUS6zR4jdc5SE_o0l4RrTfgaFnUhao4_EgUYrqWEQPY"; // anon (public) key, safe in the browser because of RLS
+/* ======================================================================== */
+
+var db = null;
+try{ if(/^https:\/\//.test(SUPABASE_URL) && window.supabase) db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){}
+
+var TR={Plumbing:["Water heater install","Drain cleaning","Toilet repair","Leak repair"],
+HVAC:["AC tune-up","Furnace repair","AC install","Duct cleaning"],
+Cleaning:["Standard home clean (2BR)","Deep clean","Move-out clean","Window cleaning"],
+Electrical:["Outlet install","Panel upgrade","Ceiling fan install","EV charger install"],
+Roofing:["Leak patch","Full re-roof (avg home)"],
+Landscaping:["Lawn mowing (monthly)","Tree trimming"]};
+var DEMO=[["Plumbing","Water heater install","Oakland","94607",1850,"Paid"],["Plumbing","Water heater install","San Jose","95112",2400,"Paid"],["Plumbing","Drain cleaning","Oakland","94607",220,"Paid"],["HVAC","AC tune-up","Oakland","94607",140,"Paid"],["HVAC","AC install","San Diego","92101",7800,"Paid"],["Cleaning","Standard home clean (2BR)","Oakland","94607",170,"Paid"],["Cleaning","Standard home clean (2BR)","Fresno","93721",120,"Charged"],["Electrical","Panel upgrade","San Jose","95112",3900,"Paid"]];
+var ZM={"Oakland":"94607","San Jose":"95112","Sacramento":"95814","Fresno":"93721","San Diego":"92101","Alameda":"94501"},ZC={};
+for(var k in ZM)ZC[ZM[k]]=k;
+var D=[],tr="Plumbing";
+var $=function(i){return document.getElementById(i)};
+var money=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+function q(a,f){var s=a.slice().sort(function(x,y){return x-y}),k=(s.length-1)*f,lo=Math.floor(k),hi=Math.ceil(k);return s[lo]+(s[hi]-s[lo])*(k-lo)}
+function opts(el,list,first){el.innerHTML=(first?'<option value="">'+first+'</option>':'')+list.map(function(x){return'<option>'+esc(x)+'</option>'}).join('')}
+function tabs(){$("tabs").innerHTML=Object.keys(TR).map(function(t){return'<button class="tab'+(t===tr?' on':'')+'" data-t="'+t+'">'+t+'</button>'}).join('');
+document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){tr=b.dataset.t;opts($("svc"),TR[tr],"All services");render();tabs()}})}
+function render(){
+var sv=$("svc").value,ct=$("city").value.trim().toLowerCase();
+var L=D.filter(function(r){return r.t===tr&&(!sv||r.s===sv)&&(!ct||r.c.toLowerCase().indexOf(ct)>-1||(r.z&&r.z.indexOf(ct)===0))}).sort(function(a,b){return b.d-a.d});
+var P=L.map(function(r){return r.p});
+if(!L.length){$("summary").innerHTML='<div class="empty">No reports yet for this combination. Be the first to share a price.</div>';$("rows").innerHTML="";return}
+var mn=Math.min.apply(null,P),mx=Math.max.apply(null,P),med=q(P,.5),a=q(P,.25),b=q(P,.75),sp=(mx-mn)||1,pc=function(v){return((v-mn)/sp*100)+"%"};
+$("summary").innerHTML='<div class="stats"><div class="stat"><small>Median</small><b>'+money(med)+'</b></div><div class="stat"><small>Typical range</small><b>'+money(a)+'–'+money(b)+'</b></div><div class="stat"><small>Reports</small><b>'+L.length+'</b></div></div>'
++'<div class="range"><i style="left:'+pc(a)+';width:'+((b-a)/sp*100)+'%"></i><u style="left:'+pc(med)+'"></u></div><div class="lab"><span>Lowest '+money(mn)+'</span><span>Highest '+money(mx)+'</span></div>'
++'<p style="color:var(--mut);font-size:14px;margin:14px 0 0">The bar shows the middle half of reported prices; the line marks the median. A quote far above the range is worth questioning.</p>';
+$("rows").innerHTML=L.map(function(r){return'<tr><td>'+esc(r.s)+'</td><td>'+esc(r.c)+(r.z?' <span style="color:var(--mut)">'+esc(r.z)+'</span>':'')+'</td><td class="p">'+money(r.p)+'</td><td><span class="tag'+(r.y==="Charged"?' c':'')+'">'+esc(r.y)+'</span></td><td>'+new Date(r.d).toLocaleDateString("en-US",{month:"short",day:"numeric"})+'</td></tr>'}).join("")}
+
+async function load(){
+if(!db){$("banner").hidden=false;D=DEMO.map(function(r,i){return{t:r[0],s:r[1],c:r[2],z:r[3],p:r[4],y:r[5],d:Date.now()-(i*3+2)*864e5}});render();return}
+var res=await db.from("reports").select("trade,service,city,zip,price,kind,created_at").order("created_at",{ascending:false}).limit(2000);
+if(res.error){$("summary").innerHTML='<div class="empty">Could not load prices right now. Please try again later.</div>';return}
+D=res.data.map(function(r){return{t:r.trade,s:r.service,c:r.city,z:r.zip,p:Number(r.price),y:r.kind,d:new Date(r.created_at).getTime()}});render()}
+
+$("svc").onchange=render;$("city").oninput=render;
+opts($("f-trade"),Object.keys(TR));
+function fs(){opts($("f-svc"),TR[$("f-trade").value])}
+$("f-trade").onchange=fs;fs();
+$("open").onclick=function(){$("f-trade").value=tr;fs();$("err").textContent="";$("dlg").showModal()};
+$("cancel").onclick=function(){$("dlg").close()};
+$("save").onclick=async function(){
+var err=$("err");err.textContent="";
+if($("f-web").value){$("dlg").close();return}  /* honeypot: bots fill this */
+var last=0;try{last=+localStorage.getItem("fq_last")||0}catch(e){}
+if(Date.now()-last<60000){err.textContent="Please wait a minute before submitting another price.";return}
+var p=parseFloat($("f-price").value),c=$("f-city").value.trim();
+if(!(p>=1&&p<=200000)||!c){err.textContent="Please add a city or ZIP code and a price (1–200,000).";return}
+var z=null;
+if(/^\d{5}$/.test(c)){z=c;c=ZC[z]||("ZIP "+z)}else{c=c.replace(/\b\w/g,function(x){return x.toUpperCase()}).slice(0,60);z=ZM[c]||null}
+var row={trade:$("f-trade").value,service:$("f-svc").value,city:c,zip:z,price:p,kind:$("f-type").value};
+$("save").disabled=true;
+if(db){var r=await db.from("reports").insert(row);if(r.error){err.textContent="Could not save. Please try again.";$("save").disabled=false;return}}
+try{localStorage.setItem("fq_last",String(Date.now()))}catch(e){}
+D.unshift({t:row.trade,s:row.service,c:row.city,z:row.zip,p:row.price,y:row.kind,d:Date.now()});
+tr=row.trade;tabs();opts($("svc"),TR[tr],"All services");$("svc").value=row.service;$("city").value=row.city;render();
+$("f-price").value="";$("save").disabled=false;$("dlg").close()};
+tabs();opts($("svc"),TR[tr],"All services");load();
+</script>
+</body>
+</html>
