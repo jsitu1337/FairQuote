@@ -14,6 +14,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
 .wrap{max-width:980px;margin:0 auto;padding:0 20px}
 nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
 .logo{font-weight:800;font-size:20px;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:8px}.logo .mk{width:28px;height:28px;flex:none}
+.fbfab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:5;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:9px 16px;font:600 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12)}.fbfab:hover{border-color:var(--acc);color:var(--acc)}
+.disc{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--acc2);color:var(--ink);font-size:13px;line-height:1.45}.disc b{color:var(--acc)}
 @media (max-width:480px){nav .btn{white-space:nowrap;padding:8px 10px;font-size:14px}.navr{gap:6px}.logo{font-size:18px;gap:6px}.logo .mk{width:22px;height:22px}}.logo span{color:var(--acc)}
 .btn{background:var(--acc);color:var(--on);border:0;border-radius:10px;padding:10px 18px;font-weight:600;font-size:15px;cursor:pointer}
 .btn:disabled{opacity:.6;cursor:default}
@@ -88,6 +90,7 @@ a.logo{color:var(--ink);text-decoration:none}
 <div class="wrap">
 <nav><a class="logo" href="#/"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 11a3 3 0 0 1 3-3h19a5 5 0 0 1 3.5 1.5l21 21a5 5 0 0 1 0 7L38 55.5a5 5 0 0 1-7 0l-21-21A5 5 0 0 1 8 31z" fill="var(--acc)"/><circle cx="19" cy="19" r="4" fill="var(--on)"/><path d="M27 35l7 7 12-12" fill="none" stroke="var(--on)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b style="font-weight:inherit">Fair<span>Quote</span></b></a><div class="navr"><a class="nl" href="#about">About</a><a class="nl" href="#contact">Contact</a><span id="who" hidden></span><button class="btn ghost" id="loginBtn" type="button">Log in</button><button class="btn ghost" id="signupBtn" type="button">Sign up</button><button class="btn ghost" id="logoutBtn" type="button" hidden>Log out</button><button class="btn" id="open">+ Share<span class="xs"> a price</span></button></div></nav>
 <div id="v-home">
+<p class="disc" id="disclaimer"><b>Heads up:</b> prices are shared by users and haven't been independently verified yet. We're building a system to check submissions, and until then, treat these numbers as a guide, not a guarantee.</p>
 <header class="hero">
 <h1>Know what it should cost before you say yes.</h1>
 <p>Real prices paid and charged for plumbing, HVAC, cleaning and more, shared anonymously by homeowners and pros.</p>
@@ -97,7 +100,7 @@ a.logo{color:var(--ink);text-decoration:none}
 <section class="card" id="summary"></section>
 <section class="card cta"><div><h3>Want quotes from local pros?</h3><p>Tell us about your job once and we’ll connect you with pros in your ZIP code.</p></div><button class="btn" id="ctaBtn">Get quotes for this job</button></section>
 <section class="card"><div class="tw"><table><thead><tr><th>Service</th><th>City</th><th>Price</th><th>Type</th><th>Date</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<p class="note">Prices are self-reported and unverified. Use them as a guide, not a guarantee.</p>
+
 </div>
 <section id="v-about" hidden>
 <header class="hero"><h1>Everyone deserves to know what a job should cost.</h1><p>FairQuote helps individuals and families make informed decisions about the services they hire in their own neighborhood.</p></header>
@@ -267,7 +270,7 @@ a.logo{color:var(--ink);text-decoration:none}
 <footer class="foot"><div class="fgrid">
 <div><a class="logo" href="#/" style="font-size:20px;font-weight:800"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 11a3 3 0 0 1 3-3h19a5 5 0 0 1 3.5 1.5l21 21a5 5 0 0 1 0 7L38 55.5a5 5 0 0 1-7 0l-21-21A5 5 0 0 1 8 31z" fill="var(--acc)"/><circle cx="19" cy="19" r="4" fill="var(--on)"/><path d="M27 35l7 7 12-12" fill="none" stroke="var(--on)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b style="font-weight:inherit">Fair<span>Quote</span></b></a><p>Real prices from real neighbors, so you know what a fair quote looks like before you say yes.</p></div>
 <div><h4>Explore</h4><a href="#/">Browse prices</a><a href="#" id="fShare">Share a price</a><a href="#" id="fQuote">Get quotes</a></div>
-<div><h4>Company</h4><a href="#about">About us</a><a href="#contact">Contact us</a></div>
+<div><h4>Company</h4><a href="#about">About us</a><a href="#contact">Contact us</a><a href="#" class="fbopen">Send feedback</a></div>
 <div><h4>Legal</h4><a href="#terms">Terms of Service</a><a href="#privacy">Privacy Policy</a></div>
 </div><div class="fcopy">© 2026 FairQuote. Prices are self-reported and unverified.</div></footer>
 </div>
@@ -318,6 +321,20 @@ a.logo{color:var(--ink);text-decoration:none}
 </div>
 </dialog>
 
+<button class="fbfab fbopen" type="button" aria-label="Send feedback">Feedback</button>
+<dialog id="fbdlg">
+<div id="fb1">
+<h2 style="margin:0 0 4px">Send feedback</h2>
+<p style="margin:0;color:var(--mut);font-size:14px">Tell us what's working, what's confusing, or what you'd like to see. We read every message.</p>
+<label for="fb-kind">What's it about?</label><select id="fb-kind"><option value="idea">An idea or request</option><option value="bug">Something is broken</option><option value="price">A price looks wrong</option><option value="other">Something else</option></select>
+<label for="fb-msg">Your feedback</label><textarea id="fb-msg" maxlength="2000" placeholder="What should we know?"></textarea>
+<label for="fb-email">Email (optional, only if you want a reply)</label><input id="fb-email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com">
+<div class="hp"><label>Website</label><input id="fb-web" tabindex="-1" autocomplete="off"></div>
+<div class="err" id="fb-err"></div>
+<div style="display:flex;gap:10px;margin-top:10px;justify-content:flex-end"><button class="btn ghost" id="fb-cancel" type="button">Cancel</button><button class="btn" id="fb-send" type="button">Send</button></div>
+</div>
+<div id="fb2" hidden><h2 style="margin:0 0 6px">Thank you</h2><p style="margin:0 0 16px;color:var(--mut)">Your feedback is in. It helps us decide what to build next.</p><div style="display:flex;justify-content:flex-end"><button class="btn" id="fb-done" type="button">Close</button></div></div>
+</dialog>
 <dialog id="adlg">
 <div id="a1">
 <h2 style="margin:0 0 4px" id="a-title">Log in</h2>
@@ -564,6 +581,24 @@ $("loginBtn").hidden=li;$("signupBtn").hidden=li;$("logoutBtn").hidden=!li;$("wh
 if(li){$("who").textContent=u.email;if(!$("q-email").value)$("q-email").value=u.email;if(!$("c-email").value)$("c-email").value=u.email}
 else{if(prev){if($("q-email").value===prev)$("q-email").value="";if($("c-email").value===prev)$("c-email").value=""}$("who").textContent=""}}
 if(db){db.auth.getSession().then(function(r){setUser(r.data&&r.data.session&&r.data.session.user)});db.auth.onAuthStateChange(function(ev,sess){setUser(sess&&sess.user)})}
+
+/* ---- feedback ---- */
+function openFb(){$("fb1").hidden=false;$("fb2").hidden=true;$("fb-err").textContent="";if(curUser&&!$("fb-email").value)$("fb-email").value=curUser.email||"";track("feedback_opened");$("fbdlg").showModal()}
+document.querySelectorAll(".fbopen").forEach(function(b){b.onclick=function(e){e.preventDefault();openFb()}});
+$("fb-cancel").onclick=$("fb-done").onclick=function(){$("fbdlg").close()};
+$("fb-send").onclick=async function(){
+var err=$("fb-err");err.textContent="";
+if($("fb-web").value){$("fbdlg").close();return}
+var last=0;try{last=+localStorage.getItem("fq_lastfb")||0}catch(x){}
+if(Date.now()-last<30000){err.textContent="Thanks. Please wait a few seconds before sending another.";return}
+var msg=$("fb-msg").value.trim(),em=$("fb-email").value.trim();
+if(msg.length<5){err.textContent="Please write at least a few words.";return}
+if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent="That email doesn't look right. You can also leave it blank.";return}
+var row={kind:$("fb-kind").value,message:msg.slice(0,2000),page:(location.hash.replace("#","")||"home").slice(0,100)};if(em)row.email=em;
+$("fb-send").disabled=true;
+if(db){var r=await db.from("feedback").insert(row);if(r.error){err.textContent="Could not send. Please try again.";$("fb-send").disabled=false;return}}
+try{localStorage.setItem("fq_lastfb",String(Date.now()))}catch(x){}
+track("feedback_sent",{kind:row.kind});$("fb-msg").value="";$("fb-send").disabled=false;$("fb1").hidden=true;$("fb2").hidden=false};
 function route(){var h=location.hash.replace("#","");var v=(h==="about"||h==="contact"||h==="terms"||h==="privacy")?h:"home";
 ["home","about","contact","terms","privacy"].forEach(function(n){$("v-"+n).hidden=n!==v});
 document.title={about:"About us – FairQuote",contact:"Contact us – FairQuote",terms:"Terms of Service – FairQuote",privacy:"Privacy Policy – FairQuote"}[v]||"FairQuote – Know the price before you say yes";
