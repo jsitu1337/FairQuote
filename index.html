@@ -647,10 +647,13 @@ $("fb-send").disabled=true;
 if(db){var r=await db.from("feedback").insert(row);if(r.error){err.textContent="Could not send. Please try again.";$("fb-send").disabled=false;return}}
 try{localStorage.setItem("fq_lastfb",String(Date.now()))}catch(x){}
 track("feedback_sent",{kind:row.kind});$("fb-msg").value="";$("fb-send").disabled=false;$("fb1").hidden=true;$("fb2").hidden=false};
+function slugf(x){return x.toLowerCase().replace(/[&+]/g," ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
 function route(){var h=location.hash.replace("#","");var v=(h==="about"||h==="contact"||h==="terms"||h==="privacy")?h:"home";
+var pp=h.split("/"),isP=pp[0]==="prices";
+if(isP){var dt="";Object.keys(TR).forEach(function(t){if(slugf(t)===pp[1])dt=t});if(dt){tr=dt;var ds="";TR[dt].forEach(function(x){if(pp[2]&&slugf(x)===pp[2])ds=x});window.__pendSvc=ds;if(window.__ready){tabs();buildSvc(ds);render()}}}
 ["home","about","contact","terms","privacy"].forEach(function(n){$("v-"+n).hidden=n!==v});
 document.title={about:"About us – FairQuote",contact:"Contact us – FairQuote",terms:"Terms of Service – FairQuote",privacy:"Privacy Policy – FairQuote"}[v]||"FairQuote – Know the price before you say yes";
-if(h==="prices"&&v==="home"){var tb=$("tabs");if(tb)tb.scrollIntoView()}else window.scrollTo(0,0);if(window.__routed)track("virtual_pageview",{page_title:document.title,page_location:location.href,page_path:"/"+(v==="home"?"":v)});window.__routed=true;window.__trT&&window.__trT()}
+if(isP){var tb=$("tabs");if(tb)tb.scrollIntoView()}else window.scrollTo(0,0);if(window.__routed)track("virtual_pageview",{page_title:document.title,page_location:location.href,page_path:"/"+(v==="home"?"":v)});window.__routed=true;window.__trT&&window.__trT()}
 window.addEventListener("hashchange",route);
 document.querySelectorAll("a.dl").forEach(function(a){a.addEventListener("click",function(){var d=a.closest("dialog");if(d)d.close()})});
 $("fShare").onclick=function(e){e.preventDefault();$("open").onclick()};
@@ -671,7 +674,7 @@ try{localStorage.setItem("fq_lastc",String(Date.now()))}catch(x){}
 track("contact_submitted",{topic:row.topic});$("cmail").textContent=email;$("cform").hidden=true;$("cdone").hidden=false;$("csend").disabled=false;
 ["c-name","c-email","c-msg"].forEach(function(i){$(i).value=""})};
 route();
-tabs();buildSvc("");load();
+tabs();buildSvc(window.__pendSvc||"");window.__ready=true;load();
 
 /* ---- i18n ---- */
 (function(){

@@ -133,7 +133,7 @@ footer a{margin-right:14px;white-space:nowrap;display:inline-block}
 ALL_TRADES = sorted({r["trade"] for r in rows})
 
 
-def page(path, title, body, crumbs):
+def page(path, title, body, crumbs, browse="/#prices"):
     """path like 'prices/plumbing/' ; crumbs list of (label, url or None)."""
     bc = " › ".join(('<a href="%s">%s</a>' % (esc(u), esc(l))) if u else esc(l) for l, u in crumbs)
     foot = "".join('<a href="/prices/%s/">%s</a>' % (slug(t), esc(t)) for t in ALL_TRADES)
@@ -147,7 +147,7 @@ def page(path, title, body, crumbs):
 </head>
 <body>
 <div class="wrap">
-<header><a class="logo" href="/">Fair<span>Quote</span></a><a class="btn" href="/#prices">Browse prices</a></header>
+<header><a class="logo" href="/">Fair<span>Quote</span></a><a class="btn" href="{browse}">Browse prices</a></header>
 <nav class="bc" aria-label="Breadcrumb">{bc}</nav>
 {body}
 <footer><p><a href="/prices/">All price guides</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/#terms">Terms</a><a href="/#privacy">Privacy</a></p>
@@ -229,11 +229,12 @@ for trade, svcs in by_trade.items():
 <ul>{''.join('<li>%s</li>' % esc(d) for d in drivers)}</ul>
 <h2>Before you say yes</h2>
 <ul><li>Get at least three written quotes for the same scope of work.</li><li>Ask what is included: parts, permits, haul-away and warranty.</li><li>Compare each quote to the middle range above. A price far outside it is worth a question.</li></ul>
-<p><a class="btn" href="/#prices">See prices near you &amp; share what you paid</a></p>
+<p><a class="btn" href="/#prices/{slug(trade)}/{slug(svc)}">See prices near you &amp; share what you paid</a></p>
 <h2>Other {esc(trade.lower())} prices</h2>
 <ul>{sibs}</ul>"""
         u = page(f"prices/{slug(trade)}/{slug(svc)}/", f"{svc} cost in 2026: about {usd(s['med'])} | FairQuote", body,
-                 [("Home", "/"), ("Price guides", "/prices/"), (trade, f"/prices/{slug(trade)}/"), (svc, None)])
+                 [("Home", "/"), ("Price guides", "/prices/"), (trade, f"/prices/{slug(trade)}/"), (svc, None)],
+                 browse=f"/#prices/{slug(trade)}/{slug(svc)}")
         urls.append((u, "0.8"))
 
         # city pages: only when there is enough data in one city to publish an aggregate
@@ -248,7 +249,7 @@ for trade, svcs in by_trade.items():
             cbody = f"""<h1>{esc(svc)} cost in {esc(city)}</h1>
 <p class="lead">Based on {cs['n']} price points in {esc(city)}, a typical {esc(name)} costs about <b>{usd(cs['med'])}</b>.</p>
 {stat_cards(cs)}{method(cs)}
-<p><a class="btn" href="/">Share what you paid in {esc(cname)}</a></p>
+<p><a class="btn" href="/#prices/{slug(trade)}/{slug(svc)}">Share what you paid in {esc(cname)}</a></p>
 <p><a href="/prices/{slug(trade)}/{slug(svc)}/">National {esc(name)} prices</a></p>"""
             cu = page(f"prices/{slug(trade)}/{slug(svc)}/{slug(city)}/", f"{svc} cost in {city}: about {usd(cs['med'])} | FairQuote", cbody,
                       [("Home", "/"), ("Price guides", "/prices/"), (trade, f"/prices/{slug(trade)}/"), (svc, f"/prices/{slug(trade)}/{slug(svc)}/"), (city, None)])
@@ -267,9 +268,10 @@ for trade, svcs in by_trade.items():
 <ul class="grid">{''.join(items)}</ul>
 <h2>What changes the price</h2><ul>{''.join('<li>%s</li>' % esc(d) for d in drivers)}</ul>
 <div class="note">Figures combine FairQuote estimates (from published cost guides, adjusted by region) with prices shared by members. Each page shows the split.</div>
-<p><a class="btn" href="/#prices">See prices near you &amp; share what you paid</a></p>"""
+<p><a class="btn" href="/#prices/{slug(trade)}">See prices near you &amp; share what you paid</a></p>"""
     u = page(f"prices/{slug(trade)}/", f"{trade} prices in 2026: what jobs really cost | FairQuote", body,
-             [("Home", "/"), ("Price guides", "/prices/"), (trade, None)])
+             [("Home", "/"), ("Price guides", "/prices/"), (trade, None)],
+             browse=f"/#prices/{slug(trade)}")
     urls.append((u, "0.9"))
 
 # ---- hub
