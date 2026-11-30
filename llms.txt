@@ -1,0 +1,31 @@
+# FairQuote
+
+> FairQuote shows typical prices for home services (plumbing, HVAC, cleaning, electrical, roofing and more) so homeowners can judge a quote before they say yes. Prices combine member-shared reports with clearly labelled estimates.
+
+## Key pages
+
+- [Price guides](https://fairquote.work/prices/): typical prices and ranges for 53 common jobs
+- [How we get our numbers](https://fairquote.work/methodology/): data sources, estimates vs member reports, how medians and ranges are calculated
+- [Home](https://fairquote.work/): browse prices, share a price, request quotes
+
+## Price guides by trade
+
+- [Cleaning](https://fairquote.work/prices/cleaning/): Deep clean, Move-out clean, Post-construction clean, Standard home clean
+- [Electrical](https://fairquote.work/prices/electrical/): Ceiling fan install, EV charger install, Outlet install, Panel upgrade
+- [Garage Doors](https://fairquote.work/prices/garage-doors/): Door repair, Door replacement (single), Opener install, Spring replacement
+- [Gardening](https://fairquote.work/prices/gardening/): Garden maintenance (monthly), Hedge trimming, Planting & bed install, Weeding & cleanup
+- [HVAC](https://fairquote.work/prices/hvac/): AC install, AC tune-up, Duct cleaning, Furnace repair
+- [Junk Removal](https://fairquote.work/prices/junk-removal/): Full truckload, Garage or storage cleanout, Half truckload, Single item pickup
+- [Landscaping](https://fairquote.work/prices/landscaping/): Irrigation repair, Lawn mowing (monthly), Sod installation, Yard design & install
+- [Pest Control](https://fairquote.work/prices/pest-control/): General pest treatment, Rodent removal, Termite inspection, Termite treatment
+- [Plumbing](https://fairquote.work/prices/plumbing/): Drain cleaning, Leak repair, Toilet repair, Water heater install
+- [Pool Cleaning](https://fairquote.work/prices/pool-cleaning/): Green pool recovery, One-time deep clean, Pool equipment repair, Weekly pool service (monthly)
+- [Roofing](https://fairquote.work/prices/roofing/): Full re-roof (avg home), Leak patch
+- [Tree Services](https://fairquote.work/prices/tree-services/): Storm cleanup, Stump grinding, Tree removal, Tree trimming
+- [Water Treatment](https://fairquote.work/prices/water-treatment/): Reverse osmosis system, Water softener install, Whole-home filter install
+- [Windows](https://fairquote.work/prices/windows/): Exterior window cleaning, Interior + exterior cleaning, Screen repair, Window replacement (per window)
+
+## Notes
+
+- Figures are estimates and self-reported prices, not quotes or professional advice.
+- Each guide page states how many data points are estimates and how many are member reports.

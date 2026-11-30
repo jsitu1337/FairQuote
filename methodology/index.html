@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How FairQuote gets its numbers: data, estimates and method | FairQuote</title>
+<meta name="description" content="Where FairQuote prices come from: member reports, labelled estimates, how medians and ranges are calculated, and what the numbers are not.">
+<link rel="canonical" href="https://fairquote.work/methodology/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fairquote.work/"}, {"@type": "ListItem", "position": 2, "name": "How we get our numbers", "item": "https://fairquote.work/methodology/"}]}</script>
+<style>
+:root{--bg:#f3f8fc;--card:#fff;--ink:#12263a;--mut:#5b6f82;--line:#dce7f0;--acc:#1769c9;--acc2:#e4f0fc;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1722;--card:#162331;--ink:#e8f1fa;--mut:#93a8bc;--line:#263a4e;--acc:#5aa9ff;--acc2:#15304d;--on:#07111c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}.logo span{color:var(--acc)}
+.btn{display:inline-block;background:var(--acc);color:var(--on);border-radius:10px;padding:10px 18px;font-weight:600;text-decoration:none}
+nav.bc{font-size:14px;color:var(--mut)}nav.bc a{color:var(--mut)}
+h1{font-size:clamp(28px,5.5vw,42px);line-height:1.12;letter-spacing:-.03em;margin:14px 0 10px}
+h2{font-size:22px;letter-spacing:-.01em;margin:30px 0 10px}
+p.lead{font-size:18px;color:var(--mut);margin:0 0 18px;max-width:680px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.stats small{color:var(--mut);display:block;font-size:13px}.stats b{font-size:28px;letter-spacing:-.02em}
+.range{position:relative;height:14px;background:var(--line);border-radius:99px;margin:28px 0 8px}
+.range i{position:absolute;top:0;bottom:0;background:var(--acc);border-radius:99px;opacity:.85}
+.range u{position:absolute;top:-5px;width:3px;height:24px;background:var(--ink);border-radius:2px}
+.lab{display:flex;justify-content:space-between;color:var(--mut);font-size:13px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap}
+ul{padding-left:20px}li{margin:4px 0}
+.note{background:var(--acc2);border-radius:10px;padding:12px 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:0;list-style:none}
+.grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none}
+.grid a small{display:block;color:var(--mut)}
+a{color:var(--acc)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;font-size:14px;color:var(--mut)}
+footer a{margin-right:14px;white-space:nowrap;display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="/">Fair<span>Quote</span></a><a class="btn" href="/#prices">Browse prices</a></header>
+<nav class="bc" aria-label="Breadcrumb"><a href="/">Home</a> › How we get our numbers</nav>
+<h1>How FairQuote gets its numbers</h1>
+<p class="lead">FairQuote shows what home services typically cost, so you can judge a quote before you say yes. Here is exactly where the numbers come from.</p>
+<h2>Two kinds of data</h2>
+<ul>
+<li><b>Member reports.</b> Prices that people shared about work they paid for or charged for. Right now there are 2.</li>
+<li><b>FairQuote estimates.</b> Starter prices we created so the guides are useful while real reports build up. There are 270 right now, and each page shows how many of its data points are estimates.</li></ul>
+<h2>How the estimates are made</h2>
+<p>For each service we started from national average costs published in cost guides (for example Fixr, Angi and Housecall Pro, This Old House, and others), adjusted them for regional labor costs, and added a small random variation (about plus or minus 12%) so the starter rows are not identical. The estimates are modeled, not prices that a specific person paid. They are labelled &ldquo;Estimate&rdquo; wherever they appear, and we plan to remove them as real reports replace them.</p>
+<h2>How member reports are checked</h2>
+<p>Reports are shared anonymously. To share one you need a verified email account, you can share one price per day, and the job must be from the last three years. We do not yet independently verify each price, so treat member reports as a guide, not a guarantee.</p>
+<h2>How we summarize prices</h2>
+<ul><li><b>Typical price</b> is the median: half of the data points are lower and half are higher.</li>
+<li><b>Middle half</b> is the range from the 25th to the 75th percentile, which leaves out unusually low and high prices.</li>
+<li><b>Lowest to highest</b> shows the full spread.</li>
+<li><b>Regions</b> (West, Midwest, South, Northeast) appear only when there are at least two data points.</li>
+<li>We show summaries only and never publish an individual report.</li></ul>
+<h2>What these numbers are not</h2>
+<p>They are not quotes, offers or professional advice. Real prices depend on the home, the contractor, the materials and the date. Get written quotes from a few licensed pros and compare them to the range here.</p>
+<h2>Fix something or ask a question</h2>
+<p>If a price looks wrong, use the <a href="/#contact">Contact page</a> or the feedback button in the app.</p>
+<p><a class="btn" href="/prices/">See the price guides</a></p>
+<footer><p><a href="/prices/">All price guides</a><a href="/methodology/">How we get our numbers</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/#terms">Terms</a><a href="/#privacy">Privacy</a></p>
+<p><a href="/prices/cleaning/">Cleaning</a><a href="/prices/electrical/">Electrical</a><a href="/prices/garage-doors/">Garage Doors</a><a href="/prices/gardening/">Gardening</a><a href="/prices/hvac/">HVAC</a><a href="/prices/junk-removal/">Junk Removal</a><a href="/prices/landscaping/">Landscaping</a><a href="/prices/pest-control/">Pest Control</a><a href="/prices/plumbing/">Plumbing</a><a href="/prices/pool-cleaning/">Pool Cleaning</a><a href="/prices/roofing/">Roofing</a><a href="/prices/tree-services/">Tree Services</a><a href="/prices/water-treatment/">Water Treatment</a><a href="/prices/windows/">Windows</a></p>
+<p>© 2026 FairQuote. Prices are estimates and self-reported, and are not quotes or professional advice.</p></footer>
+</div>
+</body>
+</html>

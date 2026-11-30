@@ -133,10 +133,14 @@ footer a{margin-right:14px;white-space:nowrap;display:inline-block}
 ALL_TRADES = sorted({r["trade"] for r in rows})
 
 
-def page(path, title, body, crumbs, browse="/#prices", desc=""):
+def page(path, title, body, crumbs, browse="/#prices", desc="", ld=None):
     """path like 'prices/plumbing/' ; crumbs list of (label, url or None)."""
     bc = " › ".join(('<a href="%s">%s</a>' % (esc(u), esc(l))) if u else esc(l) for l, u in crumbs)
     foot = "".join('<a href="/prices/%s/">%s</a>' % (slug(t), esc(t)) for t in ALL_TRADES)
+    canon = f"{SITE}/{path}"
+    items = [{"@type": "ListItem", "position": i + 1, "name": l, "item": (SITE + u) if u else canon} for i, (l, u) in enumerate(crumbs)]
+    blocks = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}] + (ld or [])
+    ldtags = "\n".join('<script type="application/ld+json">' + json.dumps(b, ensure_ascii=False).replace("</", "<\\/") + "</script>" for b in blocks)
     doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -145,6 +149,7 @@ def page(path, title, body, crumbs, browse="/#prices", desc=""):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc[:160])}">
 <link rel="canonical" href="{SITE}/{path}">
+{ldtags}
 <style>{CSS}</style>
 </head>
 <body>
@@ -152,7 +157,7 @@ def page(path, title, body, crumbs, browse="/#prices", desc=""):
 <header><a class="logo" href="/">Fair<span>Quote</span></a><a class="btn" href="{browse}">Browse prices</a></header>
 <nav class="bc" aria-label="Breadcrumb">{bc}</nav>
 {body}
-<footer><p><a href="/prices/">All price guides</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/#terms">Terms</a><a href="/#privacy">Privacy</a></p>
+<footer><p><a href="/prices/">All price guides</a><a href="/methodology/">How we get our numbers</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/#terms">Terms</a><a href="/#privacy">Privacy</a></p>
 <p>{foot}</p>
 <p>© 2026 FairQuote. Prices are estimates and self-reported, and are not quotes or professional advice.</p></footer>
 </div>
@@ -187,7 +192,7 @@ def method(s):
         parts.append(f"{s['real']} {'is a report' if s['real'] == 1 else 'are reports'} shared by FairQuote members")
     return ('<p class="note"><b>How to read these numbers.</b> Of the %d data points on this page, ' % s["n"]
             + " and ".join(parts) + ". Estimates are labelled as such and are replaced as more members share what they actually paid. "
-            "Real quotes vary by home, contractor and date. Use these figures as a range to compare against, not as a quote.</p>")
+            "Real quotes vary by home, contractor and date. Use these figures as a range to compare against, not as a quote. <a href=\"/methodology/\">How we get these numbers</a>.</p>")
 
 
 def region_table(rs):
@@ -220,6 +225,13 @@ for trade, svcs in by_trade.items():
     for svc, rs in svcs.items():
         s = stats(rs)
         name = lower_first(svc)
+        faq = [
+            (f"How much does {name} cost?", f"Based on {s['n']} price points, a typical {name} costs about {usd(s['med'])}. Most jobs fall between {usd(s['q1'])} and {usd(s['q3'])}, and the full range is {usd(s['min'])} to {usd(s['max'])}."),
+            (f"What affects the cost of {name}?", intro + " Main factors: " + "; ".join(d[0].lower() + d[1:] for d in drivers) + "."),
+            ("Are these real quotes?", "No. The figures are a mix of FairQuote estimates built from published cost guides and prices shared by members. Use them as a range to compare your own quotes against."),
+        ]
+        faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
         sibs = "".join('<li><a href="/prices/%s/%s/">%s</a></li>' % (slug(trade), slug(x), esc(x)) for x in svcs if x != svc)
         body = f"""<h1>{esc(svc)} cost in 2026</h1>
 <p class="lead">Based on {s['n']} price points, a typical {esc(name)} costs about <b>{usd(s['med'])}</b>, with most jobs between {usd(s['q1'])} and {usd(s['q3'])}.</p>
@@ -232,12 +244,16 @@ for trade, svcs in by_trade.items():
 <h2>Before you say yes</h2>
 <ul><li>Get at least three written quotes for the same scope of work.</li><li>Ask what is included: parts, permits, haul-away and warranty.</li><li>Compare each quote to the middle range above. A price far outside it is worth a question.</li></ul>
 <p><a class="btn" href="/#prices/{slug(trade)}/{slug(svc)}">See prices near you &amp; share what you paid</a></p>
+<h2>Common questions</h2>
+{''.join('<h3>%s</h3><p>%s</p>' % (esc(q), esc(a)) for q, a in faq)}
+<p><a href="/methodology/">How we get these numbers</a></p>
 <h2>Other {esc(trade.lower())} prices</h2>
 <ul>{sibs}</ul>"""
         u = page(f"prices/{slug(trade)}/{slug(svc)}/", f"{svc} cost in 2026: about {usd(s['med'])} | FairQuote", body,
                  [("Home", "/"), ("Price guides", "/prices/"), (trade, f"/prices/{slug(trade)}/"), (svc, None)],
                  browse=f"/#prices/{slug(trade)}/{slug(svc)}",
-                 desc=f"A typical {name} costs about {usd(s['med'])}, with most jobs {usd(s['q1'])} to {usd(s['q3'])}. See price ranges by region and what changes the cost.")
+                 desc=f"A typical {name} costs about {usd(s['med'])}, with most jobs {usd(s['q1'])} to {usd(s['q3'])}. See price ranges by region and what changes the cost.",
+                 ld=[faq_ld])
         urls.append((u, "0.8"))
 
         # city pages: only when there is enough data in one city to publish an aggregate
@@ -312,7 +328,7 @@ nf = f"""<!DOCTYPE html>
 <p><a href="/">Back to the home page</a></p>
 <h2>Browse by trade</h2>
 <ul class="grid">{trade_links}</ul>
-<footer><p><a href="/prices/">All price guides</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/#terms">Terms</a><a href="/#privacy">Privacy</a></p>
+<footer><p><a href="/prices/">All price guides</a><a href="/methodology/">How we get our numbers</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/#terms">Terms</a><a href="/#privacy">Privacy</a></p>
 <p>© 2026 FairQuote. Prices are estimates and self-reported, and are not quotes or professional advice.</p></footer>
 </div>
 </body>
@@ -320,8 +336,52 @@ nf = f"""<!DOCTYPE html>
 """
 (ROOT / "404.html").write_text(nf, encoding="utf-8")
 
+# ---- methodology page
+n_est = sum(r["sample"] for r in rows); n_real = len(rows) - n_est
+body = f"""<h1>How FairQuote gets its numbers</h1>
+<p class="lead">FairQuote shows what home services typically cost, so you can judge a quote before you say yes. Here is exactly where the numbers come from.</p>
+<h2>Two kinds of data</h2>
+<ul>
+<li><b>Member reports.</b> Prices that people shared about work they paid for or charged for. Right now there are {n_real}.</li>
+<li><b>FairQuote estimates.</b> Starter prices we created so the guides are useful while real reports build up. There are {n_est} right now, and each page shows how many of its data points are estimates.</li></ul>
+<h2>How the estimates are made</h2>
+<p>For each service we started from national average costs published in cost guides (for example Fixr, Angi and Housecall Pro, This Old House, and others), adjusted them for regional labor costs, and added a small random variation (about plus or minus 12%) so the starter rows are not identical. The estimates are modeled, not prices that a specific person paid. They are labelled &ldquo;Estimate&rdquo; wherever they appear, and we plan to remove them as real reports replace them.</p>
+<h2>How member reports are checked</h2>
+<p>Reports are shared anonymously. To share one you need a verified email account, you can share one price per day, and the job must be from the last three years. We do not yet independently verify each price, so treat member reports as a guide, not a guarantee.</p>
+<h2>How we summarize prices</h2>
+<ul><li><b>Typical price</b> is the median: half of the data points are lower and half are higher.</li>
+<li><b>Middle half</b> is the range from the 25th to the 75th percentile, which leaves out unusually low and high prices.</li>
+<li><b>Lowest to highest</b> shows the full spread.</li>
+<li><b>Regions</b> (West, Midwest, South, Northeast) appear only when there are at least two data points.</li>
+<li>We show summaries only and never publish an individual report.</li></ul>
+<h2>What these numbers are not</h2>
+<p>They are not quotes, offers or professional advice. Real prices depend on the home, the contractor, the materials and the date. Get written quotes from a few licensed pros and compare them to the range here.</p>
+<h2>Fix something or ask a question</h2>
+<p>If a price looks wrong, use the <a href="/#contact">Contact page</a> or the feedback button in the app.</p>
+<p><a class="btn" href="/prices/">See the price guides</a></p>"""
+u = page("methodology/", "How FairQuote gets its numbers: data, estimates and method | FairQuote", body,
+         [("Home", "/"), ("How we get our numbers", None)],
+         desc="Where FairQuote prices come from: member reports, labelled estimates, how medians and ranges are calculated, and what the numbers are not.")
+urls.append((u, "0.7"))
+
+# ---- llms.txt
+lines = ["# FairQuote", "",
+         "> FairQuote shows typical prices for home services (plumbing, HVAC, cleaning, electrical, roofing and more) so homeowners can judge a quote before they say yes. Prices combine member-shared reports with clearly labelled estimates.", "",
+         "## Key pages", "",
+         f"- [Price guides]({SITE}/prices/): typical prices and ranges for {sum(len(v) for v in by_trade.values())} common jobs",
+         f"- [How we get our numbers]({SITE}/methodology/): data sources, estimates vs member reports, how medians and ranges are calculated",
+         f"- [Home]({SITE}/): browse prices, share a price, request quotes", "", "## Price guides by trade", ""]
+for tr_ in sorted(by_trade):
+    lines.append(f"- [{tr_}]({SITE}/prices/{slug(tr_)}/): " + ", ".join(sorted(by_trade[tr_])))
+lines += ["", "## Notes", "",
+          "- Figures are estimates and self-reported prices, not quotes or professional advice.",
+          "- Each guide page states how many data points are estimates and how many are member reports."]
+(ROOT / "llms.txt").write_text("\n".join(lines) + "\n")
+
 # ---- robots.txt and sitemap.xml
-(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+AI_BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Extended", "Applebot-Extended", "CCBot"]
+robots = "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in AI_BOTS) + f"Sitemap: {SITE}/sitemap.xml\n"
+(ROOT / "robots.txt").write_text(robots)
 entries = [("/", "1.0")] + sorted(urls)
 xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for p, pr in entries:
