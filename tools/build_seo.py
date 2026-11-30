@@ -133,7 +133,7 @@ footer a{margin-right:14px;white-space:nowrap;display:inline-block}
 ALL_TRADES = sorted({r["trade"] for r in rows})
 
 
-def page(path, title, body, crumbs, browse="/#prices"):
+def page(path, title, body, crumbs, browse="/#prices", desc=""):
     """path like 'prices/plumbing/' ; crumbs list of (label, url or None)."""
     bc = " › ".join(('<a href="%s">%s</a>' % (esc(u), esc(l))) if u else esc(l) for l, u in crumbs)
     foot = "".join('<a href="/prices/%s/">%s</a>' % (slug(t), esc(t)) for t in ALL_TRADES)
@@ -143,6 +143,8 @@ def page(path, title, body, crumbs, browse="/#prices"):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
+<meta name="description" content="{esc(desc[:160])}">
+<link rel="canonical" href="{SITE}/{path}">
 <style>{CSS}</style>
 </head>
 <body>
@@ -234,7 +236,8 @@ for trade, svcs in by_trade.items():
 <ul>{sibs}</ul>"""
         u = page(f"prices/{slug(trade)}/{slug(svc)}/", f"{svc} cost in 2026: about {usd(s['med'])} | FairQuote", body,
                  [("Home", "/"), ("Price guides", "/prices/"), (trade, f"/prices/{slug(trade)}/"), (svc, None)],
-                 browse=f"/#prices/{slug(trade)}/{slug(svc)}")
+                 browse=f"/#prices/{slug(trade)}/{slug(svc)}",
+                 desc=f"A typical {name} costs about {usd(s['med'])}, with most jobs {usd(s['q1'])} to {usd(s['q3'])}. See price ranges by region and what changes the cost.")
         urls.append((u, "0.8"))
 
         # city pages: only when there is enough data in one city to publish an aggregate
@@ -252,7 +255,8 @@ for trade, svcs in by_trade.items():
 <p><a class="btn" href="/#prices/{slug(trade)}/{slug(svc)}">Share what you paid in {esc(cname)}</a></p>
 <p><a href="/prices/{slug(trade)}/{slug(svc)}/">National {esc(name)} prices</a></p>"""
             cu = page(f"prices/{slug(trade)}/{slug(svc)}/{slug(city)}/", f"{svc} cost in {city}: about {usd(cs['med'])} | FairQuote", cbody,
-                      [("Home", "/"), ("Price guides", "/prices/"), (trade, f"/prices/{slug(trade)}/"), (svc, f"/prices/{slug(trade)}/{slug(svc)}/"), (city, None)])
+                      [("Home", "/"), ("Price guides", "/prices/"), (trade, f"/prices/{slug(trade)}/"), (svc, f"/prices/{slug(trade)}/{slug(svc)}/"), (city, None)],
+                      desc=f"A typical {name} in {city} costs about {usd(cs['med'])}, based on {cs['n']} price points. See the range and what changes the cost.")
             urls.append((cu, "0.6"))
 
 # ---- trade pages
@@ -271,7 +275,8 @@ for trade, svcs in by_trade.items():
 <p><a class="btn" href="/#prices/{slug(trade)}">See prices near you &amp; share what you paid</a></p>"""
     u = page(f"prices/{slug(trade)}/", f"{trade} prices in 2026: what jobs really cost | FairQuote", body,
              [("Home", "/"), ("Price guides", "/prices/"), (trade, None)],
-             browse=f"/#prices/{slug(trade)}")
+             browse=f"/#prices/{slug(trade)}",
+             desc=f"{trade} prices for {len(svcs)} common jobs: typical costs, ranges and what changes the price. Know what it should cost before you say yes.")
     urls.append((u, "0.9"))
 
 # ---- hub
@@ -283,7 +288,8 @@ body = f"""<h1>Home service price guides</h1>
 <p class="note">Figures combine FairQuote estimates (from published cost guides, adjusted by region) with prices shared by members. Each page shows the split.</p>
 <p><a class="btn" href="/">Share a price or get quotes</a></p>"""
 u = page("prices/", "Home service price guides: what jobs really cost | FairQuote", body,
-         [("Home", "/"), ("Price guides", None)])
+         [("Home", "/"), ("Price guides", None)],
+         desc=f"Typical prices and ranges for {sum(len(v) for v in by_trade.values())} common home-service jobs, from plumbing and HVAC to cleaning and roofing. Know the price before you say yes.")
 urls.append((u, "0.9"))
 
 # ---- robots.txt and sitemap.xml
