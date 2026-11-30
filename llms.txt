@@ -10,20 +10,20 @@
 
 ## Price guides by trade
 
-- [Cleaning](https://fairquote.work/prices/cleaning/): Deep clean, Move-out clean, Post-construction clean, Standard home clean
-- [Electrical](https://fairquote.work/prices/electrical/): Ceiling fan install, EV charger install, Outlet install, Panel upgrade
-- [Garage Doors](https://fairquote.work/prices/garage-doors/): Door repair, Door replacement (single), Opener install, Spring replacement
-- [Gardening](https://fairquote.work/prices/gardening/): Garden maintenance (monthly), Hedge trimming, Planting & bed install, Weeding & cleanup
-- [HVAC](https://fairquote.work/prices/hvac/): AC install, AC tune-up, Duct cleaning, Furnace repair
-- [Junk Removal](https://fairquote.work/prices/junk-removal/): Full truckload, Garage or storage cleanout, Half truckload, Single item pickup
-- [Landscaping](https://fairquote.work/prices/landscaping/): Irrigation repair, Lawn mowing (monthly), Sod installation, Yard design & install
-- [Pest Control](https://fairquote.work/prices/pest-control/): General pest treatment, Rodent removal, Termite inspection, Termite treatment
-- [Plumbing](https://fairquote.work/prices/plumbing/): Drain cleaning, Leak repair, Toilet repair, Water heater install
-- [Pool Cleaning](https://fairquote.work/prices/pool-cleaning/): Green pool recovery, One-time deep clean, Pool equipment repair, Weekly pool service (monthly)
-- [Roofing](https://fairquote.work/prices/roofing/): Full re-roof (avg home), Leak patch
-- [Tree Services](https://fairquote.work/prices/tree-services/): Storm cleanup, Stump grinding, Tree removal, Tree trimming
-- [Water Treatment](https://fairquote.work/prices/water-treatment/): Reverse osmosis system, Water softener install, Whole-home filter install
-- [Windows](https://fairquote.work/prices/windows/): Exterior window cleaning, Interior + exterior cleaning, Screen repair, Window replacement (per window)
+- [Cleaning](https://fairquote.work/prices/cleaning/): Deep house cleaning, House cleaning, Move-out cleaning, Post-construction cleaning
+- [Electrical](https://fairquote.work/prices/electrical/): Ceiling fan installation, EV charger installation, Electrical panel upgrade, Outlet installation
+- [Garage Doors](https://fairquote.work/prices/garage-doors/): Garage door opener installation, Garage door repair, Garage door replacement, Garage door spring replacement
+- [Gardening](https://fairquote.work/prices/gardening/): Garden bed installation, Garden maintenance, Hedge trimming, Weeding and yard cleanup
+- [HVAC](https://fairquote.work/prices/hvac/): AC installation, Air duct cleaning, Furnace repair, HVAC maintenance (AC tune-up)
+- [Junk Removal](https://fairquote.work/prices/junk-removal/): Full-truckload junk removal, Garage cleanout, Half-truckload junk removal, Single-item junk removal
+- [Landscaping](https://fairquote.work/prices/landscaping/): Landscape design and installation, Lawn mowing service, Sod installation, Sprinkler and irrigation repair
+- [Pest Control](https://fairquote.work/prices/pest-control/): Pest control, Rodent removal, Termite inspection, Termite treatment
+- [Plumbing](https://fairquote.work/prices/plumbing/): Drain cleaning, Plumbing leak repair, Toilet repair, Water heater replacement
+- [Pool Cleaning](https://fairquote.work/prices/pool-cleaning/): Green pool cleanup, Pool cleaning service, Pool deep cleaning, Pool equipment repair
+- [Roofing](https://fairquote.work/prices/roofing/): Roof leak repair, Roof replacement
+- [Tree Services](https://fairquote.work/prices/tree-services/): Storm tree cleanup, Stump grinding, Tree removal, Tree trimming
+- [Water Treatment](https://fairquote.work/prices/water-treatment/): Reverse osmosis system installation, Water softener installation, Whole-house water filter installation
+- [Windows](https://fairquote.work/prices/windows/): Exterior window cleaning, Window cleaning (inside and out), Window replacement, Window screen repair
 
 ## Notes
 

@@ -61,6 +61,29 @@ INFO = {
 }
 
 
+# How people search for each job. URLs keep the original service slug; only titles, headings and text use these.
+SEO_NAME = {
+ "Water heater install": "Water heater replacement", "Drain cleaning": "Drain cleaning", "Toilet repair": "Toilet repair", "Leak repair": "Plumbing leak repair",
+ "AC tune-up": "HVAC maintenance (AC tune-up)", "Furnace repair": "Furnace repair", "AC install": "AC installation", "Duct cleaning": "Air duct cleaning",
+ "Standard home clean": "House cleaning", "Deep clean": "Deep house cleaning", "Move-out clean": "Move-out cleaning", "Post-construction clean": "Post-construction cleaning",
+ "Outlet install": "Outlet installation", "Panel upgrade": "Electrical panel upgrade", "Ceiling fan install": "Ceiling fan installation", "EV charger install": "EV charger installation",
+ "Leak patch": "Roof leak repair", "Full re-roof (avg home)": "Roof replacement",
+ "Lawn mowing (monthly)": "Lawn mowing service", "Sod installation": "Sod installation", "Irrigation repair": "Sprinkler and irrigation repair", "Yard design & install": "Landscape design and installation",
+ "Garden maintenance (monthly)": "Garden maintenance", "Planting & bed install": "Garden bed installation", "Hedge trimming": "Hedge trimming", "Weeding & cleanup": "Weeding and yard cleanup",
+ "Exterior window cleaning": "Exterior window cleaning", "Interior + exterior cleaning": "Window cleaning (inside and out)", "Window replacement (per window)": "Window replacement", "Screen repair": "Window screen repair",
+ "Water softener install": "Water softener installation", "Whole-home filter install": "Whole-house water filter installation", "Reverse osmosis system": "Reverse osmosis system installation", "Water test & service": "Water testing",
+ "Spring replacement": "Garage door spring replacement", "Opener install": "Garage door opener installation", "Door replacement (single)": "Garage door replacement", "Door repair": "Garage door repair",
+ "General pest treatment": "Pest control", "Termite inspection": "Termite inspection", "Termite treatment": "Termite treatment", "Rodent removal": "Rodent removal",
+ "Single item pickup": "Single-item junk removal", "Half truckload": "Half-truckload junk removal", "Full truckload": "Full-truckload junk removal", "Garage or storage cleanout": "Garage cleanout",
+ "Tree trimming": "Tree trimming", "Tree removal": "Tree removal", "Stump grinding": "Stump grinding", "Storm cleanup": "Storm tree cleanup",
+ "Weekly pool service (monthly)": "Pool cleaning service", "One-time deep clean": "Pool deep cleaning", "Pool equipment repair": "Pool equipment repair", "Green pool recovery": "Green pool cleanup",
+}
+
+
+def nm(svc):
+    return SEO_NAME.get(svc, svc)
+
+
 def slug(s):
     s = s.lower().replace("&", " ").replace("+", " ")
     s = re.sub(r"[^a-z0-9]+", "-", s)
@@ -121,6 +144,7 @@ p.lead{font-size:18px;color:var(--mut);margin:0 0 18px;max-width:680px}
 th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:13px}
 td.n,th.n{text-align:right;white-space:nowrap}
 ul{padding-left:20px}li{margin:4px 0}
+.muted{color:var(--mut);font-size:14px;margin:0 0 6px}
 .note{background:var(--acc2);border-radius:10px;padding:12px 14px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:0;list-style:none}
 .grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none}
@@ -224,20 +248,28 @@ for trade, svcs in by_trade.items():
     intro, drivers = INFO[trade]
     for svc, rs in svcs.items():
         s = stats(rs)
-        name = lower_first(svc)
+        ph = nm(svc)
+        name = lower_first(ph)
+        also = "" if ph.lower() == svc.lower() else f'<p class="muted">In the FairQuote app this job is listed as &ldquo;{esc(svc)}&rdquo;.</p>'
+        fair = (f"Quotes under {usd(s['q1'])} are on the low side, so check what is included. Quotes from {usd(s['q1'])} to {usd(s['q3'])} are typical. "
+                f"Above {usd(s['q3'])} is high, so ask for an itemized breakdown or a second quote.")
         faq = [
             (f"How much does {name} cost?", f"Based on {s['n']} price points, a typical {name} costs about {usd(s['med'])}. Most jobs fall between {usd(s['q1'])} and {usd(s['q3'])}, and the full range is {usd(s['min'])} to {usd(s['max'])}."),
+            (f"Is {usd(s['q3'])} too much for {name}?", f"{usd(s['q3'])} is at the high end of the typical range for {name}. " + fair),
             (f"What affects the cost of {name}?", intro + " Main factors: " + "; ".join(d[0].lower() + d[1:] for d in drivers) + "."),
             ("Are these real quotes?", "No. The figures are a mix of FairQuote estimates built from published cost guides and prices shared by members. Use them as a range to compare your own quotes against."),
         ]
         faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
-        sibs = "".join('<li><a href="/prices/%s/%s/">%s</a></li>' % (slug(trade), slug(x), esc(x)) for x in svcs if x != svc)
-        body = f"""<h1>{esc(svc)} cost in 2026</h1>
+        sibs = "".join('<li><a href="/prices/%s/%s/">%s</a></li>' % (slug(trade), slug(x), esc(nm(x))) for x in svcs if x != svc)
+        body = f"""<h1>{esc(ph)} cost in 2026</h1>
+{also}
 <p class="lead">Based on {s['n']} price points, a typical {esc(name)} costs about <b>{usd(s['med'])}</b>, with most jobs between {usd(s['q1'])} and {usd(s['q3'])}.</p>
 {stat_cards(s)}
 {method(s)}
 {region_table(rs)}
+<h2>Is my {esc(name)} quote fair?</h2>
+<p>{esc(fair)}</p>
 <h2>What changes the price</h2>
 <p>{esc(intro)}</p>
 <ul>{''.join('<li>%s</li>' % esc(d) for d in drivers)}</ul>
@@ -249,10 +281,10 @@ for trade, svcs in by_trade.items():
 <p><a href="/methodology/">How we get these numbers</a></p>
 <h2>Other {esc(trade.lower())} prices</h2>
 <ul>{sibs}</ul>"""
-        u = page(f"prices/{slug(trade)}/{slug(svc)}/", f"{svc} cost in 2026: about {usd(s['med'])} | FairQuote", body,
-                 [("Home", "/"), ("Price guides", "/prices/"), (trade, f"/prices/{slug(trade)}/"), (svc, None)],
+        u = page(f"prices/{slug(trade)}/{slug(svc)}/", f"{ph} cost in 2026: about {usd(s['med'])} typical | FairQuote", body,
+                 [("Home", "/"), ("Price guides", "/prices/"), (trade, f"/prices/{slug(trade)}/"), (ph, None)],
                  browse=f"/#prices/{slug(trade)}/{slug(svc)}",
-                 desc=f"A typical {name} costs about {usd(s['med'])}, with most jobs {usd(s['q1'])} to {usd(s['q3'])}. See price ranges by region and what changes the cost.",
+                 desc=f"A typical {name} costs about {usd(s['med'])}; most jobs run {usd(s['q1'])} to {usd(s['q3'])}. See if your quote is fair and what changes the cost.",
                  ld=[faq_ld])
         urls.append((u, "0.8"))
 
@@ -265,13 +297,13 @@ for trade, svcs in by_trade.items():
                 continue
             cs = stats(g)
             cname = city.rsplit(",", 1)[0]
-            cbody = f"""<h1>{esc(svc)} cost in {esc(city)}</h1>
+            cbody = f"""<h1>{esc(ph)} cost in {esc(city)}</h1>
 <p class="lead">Based on {cs['n']} price points in {esc(city)}, a typical {esc(name)} costs about <b>{usd(cs['med'])}</b>.</p>
 {stat_cards(cs)}{method(cs)}
 <p><a class="btn" href="/#prices/{slug(trade)}/{slug(svc)}">Share what you paid in {esc(cname)}</a></p>
 <p><a href="/prices/{slug(trade)}/{slug(svc)}/">National {esc(name)} prices</a></p>"""
-            cu = page(f"prices/{slug(trade)}/{slug(svc)}/{slug(city)}/", f"{svc} cost in {city}: about {usd(cs['med'])} | FairQuote", cbody,
-                      [("Home", "/"), ("Price guides", "/prices/"), (trade, f"/prices/{slug(trade)}/"), (svc, f"/prices/{slug(trade)}/{slug(svc)}/"), (city, None)],
+            cu = page(f"prices/{slug(trade)}/{slug(svc)}/{slug(city)}/", f"{ph} cost in {city}: about {usd(cs['med'])} | FairQuote", cbody,
+                      [("Home", "/"), ("Price guides", "/prices/"), (trade, f"/prices/{slug(trade)}/"), (ph, f"/prices/{slug(trade)}/{slug(svc)}/"), (city, None)],
                       desc=f"A typical {name} in {city} costs about {usd(cs['med'])}, based on {cs['n']} price points. See the range and what changes the cost.")
             urls.append((cu, "0.6"))
 
@@ -282,30 +314,30 @@ for trade, svcs in by_trade.items():
     items = []
     for svc, g in sorted(svcs.items()):
         s = stats(g)
-        items.append(f"<li><a href='/prices/{slug(trade)}/{slug(svc)}/'>{esc(svc)}<small>Typically {usd(s['med'])} · {usd(s['q1'])}–{usd(s['q3'])} · {s['n']} data points</small></a></li>")
-    body = f"""<h1>{esc(trade)} prices in 2026</h1>
-<p class="lead">{esc(intro)} Pick a service to see what people typically pay.</p>
+        items.append(f"<li><a href='/prices/{slug(trade)}/{slug(svc)}/'>{esc(nm(svc))} cost<small>Typically {usd(s['med'])} · {usd(s['q1'])}–{usd(s['q3'])} · {s['n']} data points</small></a></li>")
+    body = f"""<h1>{esc(trade)} cost in 2026</h1>
+<p class="lead">{esc(intro)} Pick a job to see what people typically pay.</p>
 <ul class="grid">{''.join(items)}</ul>
 <h2>What changes the price</h2><ul>{''.join('<li>%s</li>' % esc(d) for d in drivers)}</ul>
 <div class="note">Figures combine FairQuote estimates (from published cost guides, adjusted by region) with prices shared by members. Each page shows the split.</div>
 <p><a class="btn" href="/#prices/{slug(trade)}">See prices near you &amp; share what you paid</a></p>"""
-    u = page(f"prices/{slug(trade)}/", f"{trade} prices in 2026: what jobs really cost | FairQuote", body,
+    u = page(f"prices/{slug(trade)}/", f"{trade} cost in 2026: what common jobs really cost | FairQuote", body,
              [("Home", "/"), ("Price guides", "/prices/"), (trade, None)],
              browse=f"/#prices/{slug(trade)}",
-             desc=f"{trade} prices for {len(svcs)} common jobs: typical costs, ranges and what changes the price. Know what it should cost before you say yes.")
+             desc=f"{trade} cost for {len(svcs)} common jobs: typical prices, ranges and what changes the cost. Check if your quote is fair before you say yes.")
     urls.append((u, "0.9"))
 
 # ---- hub
 items = "".join(
     f"<li><a href='/prices/{slug(t)}/'>{esc(t)}<small>{len(by_trade[t])} services</small></a></li>" for t in sorted(by_trade))
-body = f"""<h1>Home service price guides</h1>
+body = f"""<h1>Home service cost guide</h1>
 <p class="lead">What do plumbers, electricians, cleaners and other home pros really charge? Typical prices and ranges for {sum(len(v) for v in by_trade.values())} common jobs, so you know the price before you say yes.</p>
 <ul class="grid">{items}</ul>
 <p class="note">Figures combine FairQuote estimates (from published cost guides, adjusted by region) with prices shared by members. Each page shows the split.</p>
 <p><a class="btn" href="/">Share a price or get quotes</a></p>"""
-u = page("prices/", "Home service price guides: what jobs really cost | FairQuote", body,
+u = page("prices/", "Home service cost guide: what common jobs really cost | FairQuote", body,
          [("Home", "/"), ("Price guides", None)],
-         desc=f"Typical prices and ranges for {sum(len(v) for v in by_trade.values())} common home-service jobs, from plumbing and HVAC to cleaning and roofing. Know the price before you say yes.")
+         desc=f"What {sum(len(v) for v in by_trade.values())} common home-service jobs cost, from plumbing and HVAC to cleaning and roofing. Check if your quote is fair before you say yes.")
 urls.append((u, "0.9"))
 
 # ---- 404 page (GitHub Pages serves /404.html for unknown URLs; absolute links so it works at any depth)
@@ -372,7 +404,7 @@ lines = ["# FairQuote", "",
          f"- [How we get our numbers]({SITE}/methodology/): data sources, estimates vs member reports, how medians and ranges are calculated",
          f"- [Home]({SITE}/): browse prices, share a price, request quotes", "", "## Price guides by trade", ""]
 for tr_ in sorted(by_trade):
-    lines.append(f"- [{tr_}]({SITE}/prices/{slug(tr_)}/): " + ", ".join(sorted(by_trade[tr_])))
+    lines.append(f"- [{tr_}]({SITE}/prices/{slug(tr_)}/): " + ", ".join(sorted(nm(x) for x in by_trade[tr_])))
 lines += ["", "## Notes", "",
           "- Figures are estimates and self-reported prices, not quotes or professional advice.",
           "- Each guide page states how many data points are estimates and how many are member reports."]
