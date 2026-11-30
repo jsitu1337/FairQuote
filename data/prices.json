@@ -1,0 +1,2450 @@
+[
+{
+"trade": "Plumbing",
+"service": "Water heater install",
+"city": "Alameda, CA",
+"zip": "94501",
+"price": 2650,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Water heater install",
+"city": "Oakland, CA",
+"zip": "94611",
+"price": 4350,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Drain cleaning",
+"city": "Berkeley, CA",
+"zip": "94705",
+"price": 485,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Toilet repair",
+"city": "San Leandro, CA",
+"zip": "94577",
+"price": 395,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Leak repair",
+"city": "Oakland, CA",
+"zip": "94610",
+"price": 640,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "AC tune-up",
+"city": "Fremont, CA",
+"zip": "94538",
+"price": 189,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "Furnace repair",
+"city": "Hayward, CA",
+"zip": "94541",
+"price": 520,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "AC install",
+"city": "Walnut Creek, CA",
+"zip": "94596",
+"price": 8900,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "Duct cleaning",
+"city": "Alameda, CA",
+"zip": "94502",
+"price": 575,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Standard home clean",
+"city": "Alameda, CA",
+"zip": "94501",
+"price": 195,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Standard home clean",
+"city": "Berkeley, CA",
+"zip": "94704",
+"price": 265,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Deep clean",
+"city": "San Leandro, CA",
+"zip": "94577",
+"price": 420,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Move-out clean",
+"city": "Oakland, CA",
+"zip": "94607",
+"price": 380,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Post-construction clean",
+"city": "San Francisco, CA",
+"zip": "94110",
+"price": 950,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "Outlet install",
+"city": "Alameda, CA",
+"zip": "94501",
+"price": 210,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "Panel upgrade",
+"city": "Oakland, CA",
+"zip": "94611",
+"price": 4100,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "Ceiling fan install",
+"city": "Hayward, CA",
+"zip": "94541",
+"price": 285,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "EV charger install",
+"city": "Fremont, CA",
+"zip": "94538",
+"price": 1650,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Leak patch",
+"city": "Oakland, CA",
+"zip": "94618",
+"price": 520,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Full re-roof (avg home)",
+"city": "Pleasanton, CA",
+"zip": "94566",
+"price": 18500,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Full re-roof (avg home)",
+"city": "San Jose, CA",
+"zip": "95123",
+"price": 21900,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Lawn mowing (monthly)",
+"city": "Alameda, CA",
+"zip": "94501",
+"price": 165,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Sod installation",
+"city": "Walnut Creek, CA",
+"zip": "94596",
+"price": 3800,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Irrigation repair",
+"city": "Fremont, CA",
+"zip": "94538",
+"price": 340,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Garden maintenance (monthly)",
+"city": "Berkeley, CA",
+"zip": "94705",
+"price": 280,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Planting & bed install",
+"city": "Oakland, CA",
+"zip": "94610",
+"price": 1150,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Weeding & cleanup",
+"city": "San Leandro, CA",
+"zip": "94577",
+"price": 320,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Exterior window cleaning",
+"city": "Alameda, CA",
+"zip": "94502",
+"price": 295,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Window replacement (per window)",
+"city": "San Jose, CA",
+"zip": "95123",
+"price": 1050,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Screen repair",
+"city": "Hayward, CA",
+"zip": "94541",
+"price": 65,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Water softener install",
+"city": "Pleasanton, CA",
+"zip": "94566",
+"price": 1850,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Reverse osmosis system",
+"city": "Berkeley, CA",
+"zip": "94704",
+"price": 1150,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Whole-home filter install",
+"city": "Fremont, CA",
+"zip": "94538",
+"price": 2650,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Spring replacement",
+"city": "Oakland, CA",
+"zip": "94607",
+"price": 385,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Opener install",
+"city": "Alameda, CA",
+"zip": "94501",
+"price": 520,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Door replacement (single)",
+"city": "San Leandro, CA",
+"zip": "94577",
+"price": 1950,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "General pest treatment",
+"city": "Oakland, CA",
+"zip": "94611",
+"price": 175,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "Termite inspection",
+"city": "Alameda, CA",
+"zip": "94502",
+"price": 150,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "Termite treatment",
+"city": "Walnut Creek, CA",
+"zip": "94596",
+"price": 2800,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "Rodent removal",
+"city": "Hayward, CA",
+"zip": "94541",
+"price": 420,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Single item pickup",
+"city": "Oakland, CA",
+"zip": "94610",
+"price": 125,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Half truckload",
+"city": "Alameda, CA",
+"zip": "94501",
+"price": 460,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Garage or storage cleanout",
+"city": "Berkeley, CA",
+"zip": "94705",
+"price": 720,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Tree trimming",
+"city": "Alameda, CA",
+"zip": "94501",
+"price": 780,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Tree removal",
+"city": "Oakland, CA",
+"zip": "94618",
+"price": 1950,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Stump grinding",
+"city": "San Leandro, CA",
+"zip": "94577",
+"price": 240,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Storm cleanup",
+"city": "Berkeley, CA",
+"zip": "94704",
+"price": 650,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "Weekly pool service (monthly)",
+"city": "Walnut Creek, CA",
+"zip": "94596",
+"price": 195,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "One-time deep clean",
+"city": "Fremont, CA",
+"zip": "94538",
+"price": 260,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "Green pool recovery",
+"city": "San Jose, CA",
+"zip": "95123",
+"price": 480,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Water heater install",
+"city": "Los Angeles, CA",
+"zip": "90025",
+"price": 2350,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Drain cleaning",
+"city": "Pasadena, CA",
+"zip": "91101",
+"price": 420,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "AC install",
+"city": "Glendale, CA",
+"zip": "91203",
+"price": 7900,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "Furnace repair",
+"city": "Long Beach, CA",
+"zip": "90803",
+"price": 480,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Standard home clean",
+"city": "Santa Monica, CA",
+"zip": "90405",
+"price": 235,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Deep clean",
+"city": "Torrance, CA",
+"zip": "90503",
+"price": 540,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "EV charger install",
+"city": "Burbank, CA",
+"zip": "91505",
+"price": 1450,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Full re-roof (avg home)",
+"city": "Woodland Hills, CA",
+"zip": "91364",
+"price": 16800,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Irrigation repair",
+"city": "Van Nuys, CA",
+"zip": "91401",
+"price": 295,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Garden maintenance (monthly)",
+"city": "Culver City, CA",
+"zip": "90232",
+"price": 240,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Exterior window cleaning",
+"city": "Beverly Hills, CA",
+"zip": "90210",
+"price": 310,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Water softener install",
+"city": "Pasadena, CA",
+"zip": "91101",
+"price": 1650,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Spring replacement",
+"city": "Long Beach, CA",
+"zip": "90803",
+"price": 350,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "General pest treatment",
+"city": "Glendale, CA",
+"zip": "91203",
+"price": 165,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "Termite treatment",
+"city": "Torrance, CA",
+"zip": "90503",
+"price": 2450,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Half truckload",
+"city": "Los Angeles, CA",
+"zip": "90046",
+"price": 410,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Tree removal",
+"city": "Woodland Hills, CA",
+"zip": "91364",
+"price": 1750,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Tree trimming",
+"city": "Burbank, CA",
+"zip": "91505",
+"price": 690,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "Weekly pool service (monthly)",
+"city": "Van Nuys, CA",
+"zip": "91401",
+"price": 175,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "Green pool recovery",
+"city": "Culver City, CA",
+"zip": "90232",
+"price": 430,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Drain cleaning",
+"city": "Milwaukee, WI",
+"zip": "53202",
+"price": 245,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "AC install",
+"city": "Raleigh, NC",
+"zip": "27601",
+"price": 6525,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Deep clean",
+"city": "Tucson, AZ",
+"zip": "85701",
+"price": 165,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "Ceiling fan install",
+"city": "Honolulu, HI",
+"zip": "96813",
+"price": 280,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Full re-roof (avg home)",
+"city": "Atlanta, GA",
+"zip": "30309",
+"price": 13100,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Sod installation",
+"city": "Newark, NJ",
+"zip": "07102",
+"price": 3000,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Hedge trimming",
+"city": "Wilmington, DE",
+"zip": "19801",
+"price": 300,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Screen repair",
+"city": "Providence, RI",
+"zip": "02903",
+"price": 80,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Whole-home filter install",
+"city": "Orlando, FL",
+"zip": "32801",
+"price": 1830,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Door repair",
+"city": "Portland, ME",
+"zip": "04101",
+"price": 330,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "Termite inspection",
+"city": "Seattle, WA",
+"zip": "98101",
+"price": 125,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Half truckload",
+"city": "Billings, MT",
+"zip": "59101",
+"price": 350,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Tree trimming",
+"city": "Jacksonville, FL",
+"zip": "32202",
+"price": 430,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "Green pool recovery",
+"city": "New Orleans, LA",
+"zip": "70130",
+"price": 400,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Leak repair",
+"city": "Arlington, VA",
+"zip": "22201",
+"price": 460,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "AC install",
+"city": "Salt Lake City, UT",
+"zip": "84101",
+"price": 7375,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Move-out clean",
+"city": "Greenville, SC",
+"zip": "29601",
+"price": 275,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "Panel upgrade",
+"city": "Houston, TX",
+"zip": "77002",
+"price": 2625,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Leak patch",
+"city": "Columbus, OH",
+"zip": "43215",
+"price": 470,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Irrigation repair",
+"city": "Jackson, MS",
+"zip": "39201",
+"price": 225,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Weeding & cleanup",
+"city": "Pittsburgh, PA",
+"zip": "15222",
+"price": 275,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Interior + exterior cleaning",
+"city": "Charlotte, NC",
+"zip": "28203",
+"price": 360,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Whole-home filter install",
+"city": "Chicago, IL",
+"zip": "60614",
+"price": 2000,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Spring replacement",
+"city": "Richmond, VA",
+"zip": "23220",
+"price": 330,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "Rodent removal",
+"city": "Birmingham, AL",
+"zip": "35203",
+"price": 350,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Garage or storage cleanout",
+"city": "Phoenix, AZ",
+"zip": "85004",
+"price": 530,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Tree removal",
+"city": "Austin, TX",
+"zip": "78701",
+"price": 890,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "One-time deep clean",
+"city": "Knoxville, TN",
+"zip": "37902",
+"price": 255,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Leak repair",
+"city": "St. Louis, MO",
+"zip": "63101",
+"price": 410,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "Duct cleaning",
+"city": "Philadelphia, PA",
+"zip": "19103",
+"price": 640,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Post-construction clean",
+"city": "Miami, FL",
+"zip": "33131",
+"price": 920,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "EV charger install",
+"city": "Cleveland, OH",
+"zip": "44113",
+"price": 1290,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Full re-roof (avg home)",
+"city": "Savannah, GA",
+"zip": "31401",
+"price": 14200,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Lawn mowing (monthly)",
+"city": "Manchester, NH",
+"zip": "03101",
+"price": 150,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Garden maintenance (monthly)",
+"city": "Indianapolis, IN",
+"zip": "46204",
+"price": 225,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Screen repair",
+"city": "Las Vegas, NV",
+"zip": "89101",
+"price": 70,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Reverse osmosis system",
+"city": "Sioux Falls, SD",
+"zip": "57104",
+"price": 780,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Spring replacement",
+"city": "Madison, WI",
+"zip": "53703",
+"price": 320,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "Termite treatment",
+"city": "Brooklyn, NY",
+"zip": "11215",
+"price": 1970,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Half truckload",
+"city": "Detroit, MI",
+"zip": "48226",
+"price": 400,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Tree removal",
+"city": "Memphis, TN",
+"zip": "38103",
+"price": 740,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "Green pool recovery",
+"city": "Little Rock, AR",
+"zip": "72201",
+"price": 310,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Water heater install",
+"city": "Cincinnati, OH",
+"zip": "45202",
+"price": 1660,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "AC tune-up",
+"city": "Des Moines, IA",
+"zip": "50309",
+"price": 135,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Standard home clean",
+"city": "Lexington, KY",
+"zip": "40507",
+"price": 140,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "Outlet install",
+"city": "Oklahoma City, OK",
+"zip": "73102",
+"price": 160,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Full re-roof (avg home)",
+"city": "Albuquerque, NM",
+"zip": "87102",
+"price": 11800,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Lawn mowing (monthly)",
+"city": "Cheyenne, WY",
+"zip": "82001",
+"price": 140,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Garden maintenance (monthly)",
+"city": "Denver, CO",
+"zip": "80202",
+"price": 230,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Interior + exterior cleaning",
+"city": "San Antonio, TX",
+"zip": "78205",
+"price": 330,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Reverse osmosis system",
+"city": "Omaha, NE",
+"zip": "68102",
+"price": 840,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Spring replacement",
+"city": "New York, NY",
+"zip": "10025",
+"price": 430,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "Termite inspection",
+"city": "Sacramento, CA",
+"zip": "95814",
+"price": 120,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Full truckload",
+"city": "Louisville, KY",
+"zip": "40202",
+"price": 640,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Storm cleanup",
+"city": "Kansas City, MO",
+"zip": "64105",
+"price": 510,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "Weekly pool service (monthly)",
+"city": "San Diego, CA",
+"zip": "92101",
+"price": 225,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Leak repair",
+"city": "Fresno, CA",
+"zip": "93721",
+"price": 390,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "AC install",
+"city": "Charleston, WV",
+"zip": "25301",
+"price": 5450,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Move-out clean",
+"city": "Dallas, TX",
+"zip": "75201",
+"price": 295,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "Ceiling fan install",
+"city": "Anchorage, AK",
+"zip": "99501",
+"price": 265,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Leak patch",
+"city": "Charleston, SC",
+"zip": "29401",
+"price": 470,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Lawn mowing (monthly)",
+"city": "Portland, OR",
+"zip": "97205",
+"price": 160,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Weeding & cleanup",
+"city": "Washington, DC",
+"zip": "20009",
+"price": 275,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Interior + exterior cleaning",
+"city": "Boise, ID",
+"zip": "83702",
+"price": 310,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Whole-home filter install",
+"city": "Baltimore, MD",
+"zip": "21201",
+"price": 2150,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Spring replacement",
+"city": "Boston, MA",
+"zip": "02116",
+"price": 400,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "Termite inspection",
+"city": "Nashville, TN",
+"zip": "37203",
+"price": 110,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Single item pickup",
+"city": "Burlington, VT",
+"zip": "05401",
+"price": 130,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Stump grinding",
+"city": "Wichita, KS",
+"zip": "67202",
+"price": 250,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "Pool equipment repair",
+"city": "Minneapolis, MN",
+"zip": "55401",
+"price": 450,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Drain cleaning",
+"city": "Hartford, CT",
+"zip": "06103",
+"price": 275,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "AC tune-up",
+"city": "Tampa, FL",
+"zip": "33606",
+"price": 160,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Move-out clean",
+"city": "El Paso, TX",
+"zip": "79901",
+"price": 320,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "Ceiling fan install",
+"city": "Fargo, ND",
+"zip": "58102",
+"price": 230,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Full re-roof (avg home)",
+"city": "Buffalo, NY",
+"zip": "14202",
+"price": 15100,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Yard design & install",
+"city": "Milwaukee, WI",
+"zip": "53202",
+"price": 4300,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Garden maintenance (monthly)",
+"city": "Raleigh, NC",
+"zip": "27601",
+"price": 210,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Exterior window cleaning",
+"city": "Tucson, AZ",
+"zip": "85701",
+"price": 210,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Whole-home filter install",
+"city": "Honolulu, HI",
+"zip": "96813",
+"price": 2775,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Door replacement (single)",
+"city": "Atlanta, GA",
+"zip": "30309",
+"price": 1560,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "Termite inspection",
+"city": "Newark, NJ",
+"zip": "07102",
+"price": 120,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Garage or storage cleanout",
+"city": "Wilmington, DE",
+"zip": "19801",
+"price": 650,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Tree trimming",
+"city": "Providence, RI",
+"zip": "02903",
+"price": 430,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "Green pool recovery",
+"city": "Orlando, FL",
+"zip": "32801",
+"price": 420,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Drain cleaning",
+"city": "Portland, ME",
+"zip": "04101",
+"price": 295,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "AC tune-up",
+"city": "Seattle, WA",
+"zip": "98101",
+"price": 200,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Post-construction clean",
+"city": "Billings, MT",
+"zip": "59101",
+"price": 570,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "EV charger install",
+"city": "Jacksonville, FL",
+"zip": "32202",
+"price": 1340,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Full re-roof (avg home)",
+"city": "New Orleans, LA",
+"zip": "70130",
+"price": 11500,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Yard design & install",
+"city": "Arlington, VA",
+"zip": "22201",
+"price": 5150,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Planting & bed install",
+"city": "Salt Lake City, UT",
+"zip": "84101",
+"price": 1270,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Window replacement (per window)",
+"city": "Greenville, SC",
+"zip": "29601",
+"price": 660,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Water softener install",
+"city": "Houston, TX",
+"zip": "77002",
+"price": 1330,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Spring replacement",
+"city": "Columbus, OH",
+"zip": "43215",
+"price": 265,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "Termite treatment",
+"city": "Jackson, MS",
+"zip": "39201",
+"price": 1090,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Full truckload",
+"city": "Pittsburgh, PA",
+"zip": "15222",
+"price": 650,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Storm cleanup",
+"city": "Charlotte, NC",
+"zip": "28203",
+"price": 630,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "Pool equipment repair",
+"city": "Chicago, IL",
+"zip": "60614",
+"price": 400,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Drain cleaning",
+"city": "Richmond, VA",
+"zip": "23220",
+"price": 275,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "Furnace repair",
+"city": "Birmingham, AL",
+"zip": "35203",
+"price": 360,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Post-construction clean",
+"city": "Phoenix, AZ",
+"zip": "85004",
+"price": 600,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "Outlet install",
+"city": "Austin, TX",
+"zip": "78701",
+"price": 195,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Full re-roof (avg home)",
+"city": "Knoxville, TN",
+"zip": "37902",
+"price": 11600,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Yard design & install",
+"city": "St. Louis, MO",
+"zip": "63101",
+"price": 4200,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Garden maintenance (monthly)",
+"city": "Philadelphia, PA",
+"zip": "19103",
+"price": 230,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Exterior window cleaning",
+"city": "Miami, FL",
+"zip": "33131",
+"price": 285,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Reverse osmosis system",
+"city": "Cleveland, OH",
+"zip": "44113",
+"price": 840,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Door repair",
+"city": "Savannah, GA",
+"zip": "31401",
+"price": 280,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "Rodent removal",
+"city": "Manchester, NH",
+"zip": "03101",
+"price": 400,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Full truckload",
+"city": "Indianapolis, IN",
+"zip": "46204",
+"price": 540,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Tree removal",
+"city": "Las Vegas, NV",
+"zip": "89101",
+"price": 990,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "Weekly pool service (monthly)",
+"city": "Madison, WI",
+"zip": "53703",
+"price": 180,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Water heater install",
+"city": "Brooklyn, NY",
+"zip": "11215",
+"price": 2350,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "AC tune-up",
+"city": "Detroit, MI",
+"zip": "48226",
+"price": 155,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Post-construction clean",
+"city": "Memphis, TN",
+"zip": "38103",
+"price": 470,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "Panel upgrade",
+"city": "Little Rock, AR",
+"zip": "72201",
+"price": 2025,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Full re-roof (avg home)",
+"city": "Cincinnati, OH",
+"zip": "45202",
+"price": 14400,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Yard design & install",
+"city": "Des Moines, IA",
+"zip": "50309",
+"price": 3850,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Hedge trimming",
+"city": "Lexington, KY",
+"zip": "40507",
+"price": 280,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Exterior window cleaning",
+"city": "Oklahoma City, OK",
+"zip": "73102",
+"price": 230,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Whole-home filter install",
+"city": "Albuquerque, NM",
+"zip": "87102",
+"price": 1800,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Opener install",
+"city": "Cheyenne, WY",
+"zip": "82001",
+"price": 450,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "General pest treatment",
+"city": "Denver, CO",
+"zip": "80202",
+"price": 220,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Full truckload",
+"city": "San Antonio, TX",
+"zip": "78205",
+"price": 590,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Tree removal",
+"city": "Omaha, NE",
+"zip": "68102",
+"price": 930,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "Green pool recovery",
+"city": "New York, NY",
+"zip": "10025",
+"price": 590,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Leak repair",
+"city": "Sacramento, CA",
+"zip": "95814",
+"price": 450,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "AC install",
+"city": "Louisville, KY",
+"zip": "40202",
+"price": 6275,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Deep clean",
+"city": "Kansas City, MO",
+"zip": "64105",
+"price": 275,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "EV charger install",
+"city": "San Diego, CA",
+"zip": "92101",
+"price": 1830,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Full re-roof (avg home)",
+"city": "Fresno, CA",
+"zip": "93721",
+"price": 12500,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Sod installation",
+"city": "Charleston, WV",
+"zip": "25301",
+"price": 2200,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Planting & bed install",
+"city": "Dallas, TX",
+"zip": "75201",
+"price": 1070,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Screen repair",
+"city": "Anchorage, AK",
+"zip": "99501",
+"price": 80,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Reverse osmosis system",
+"city": "Charleston, SC",
+"zip": "29401",
+"price": 830,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Opener install",
+"city": "Portland, OR",
+"zip": "97205",
+"price": 520,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "Rodent removal",
+"city": "Washington, DC",
+"zip": "20009",
+"price": 540,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Full truckload",
+"city": "Boise, ID",
+"zip": "83702",
+"price": 600,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Tree trimming",
+"city": "Baltimore, MD",
+"zip": "21201",
+"price": 490,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "Weekly pool service (monthly)",
+"city": "Boston, MA",
+"zip": "02116",
+"price": 240,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Toilet repair",
+"city": "Nashville, TN",
+"zip": "37203",
+"price": 230,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "Furnace repair",
+"city": "Burlington, VT",
+"zip": "05401",
+"price": 570,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Standard home clean",
+"city": "Wichita, KS",
+"zip": "67202",
+"price": 115,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "Outlet install",
+"city": "Minneapolis, MN",
+"zip": "55401",
+"price": 190,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Leak patch",
+"city": "Hartford, CT",
+"zip": "06103",
+"price": 520,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Yard design & install",
+"city": "Tampa, FL",
+"zip": "33606",
+"price": 4275,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Planting & bed install",
+"city": "El Paso, TX",
+"zip": "79901",
+"price": 1010,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Window replacement (per window)",
+"city": "Fargo, ND",
+"zip": "58102",
+"price": 720,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Water softener install",
+"city": "Buffalo, NY",
+"zip": "14202",
+"price": 1430,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Door repair",
+"city": "Milwaukee, WI",
+"zip": "53202",
+"price": 285,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "Rodent removal",
+"city": "Raleigh, NC",
+"zip": "27601",
+"price": 410,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Half truckload",
+"city": "Tucson, AZ",
+"zip": "85701",
+"price": 420,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Tree removal",
+"city": "Honolulu, HI",
+"zip": "96813",
+"price": 1410,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "One-time deep clean",
+"city": "Atlanta, GA",
+"zip": "30309",
+"price": 270,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Water heater install",
+"city": "Newark, NJ",
+"zip": "07102",
+"price": 1980,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "Duct cleaning",
+"city": "Wilmington, DE",
+"zip": "19801",
+"price": 540,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Deep clean",
+"city": "Providence, RI",
+"zip": "02903",
+"price": 155,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "Ceiling fan install",
+"city": "Orlando, FL",
+"zip": "32801",
+"price": 235,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Leak patch",
+"city": "Portland, ME",
+"zip": "04101",
+"price": 570,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Lawn mowing (monthly)",
+"city": "Seattle, WA",
+"zip": "98101",
+"price": 175,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Planting & bed install",
+"city": "Billings, MT",
+"zip": "59101",
+"price": 990,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Window replacement (per window)",
+"city": "Jacksonville, FL",
+"zip": "32202",
+"price": 780,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Water softener install",
+"city": "New Orleans, LA",
+"zip": "70130",
+"price": 1430,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Opener install",
+"city": "Arlington, VA",
+"zip": "22201",
+"price": 540,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "Termite treatment",
+"city": "Salt Lake City, UT",
+"zip": "84101",
+"price": 1340,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Full truckload",
+"city": "Greenville, SC",
+"zip": "29601",
+"price": 600,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Tree trimming",
+"city": "Houston, TX",
+"zip": "77002",
+"price": 430,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "Green pool recovery",
+"city": "Columbus, OH",
+"zip": "43215",
+"price": 390,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Drain cleaning",
+"city": "Jackson, MS",
+"zip": "39201",
+"price": 220,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "Duct cleaning",
+"city": "Pittsburgh, PA",
+"zip": "15222",
+"price": 450,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Standard home clean",
+"city": "Charlotte, NC",
+"zip": "28203",
+"price": 150,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "Ceiling fan install",
+"city": "Chicago, IL",
+"zip": "60614",
+"price": 255,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Leak patch",
+"city": "Richmond, VA",
+"zip": "23220",
+"price": 550,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Irrigation repair",
+"city": "Birmingham, AL",
+"zip": "35203",
+"price": 270,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Hedge trimming",
+"city": "Phoenix, AZ",
+"zip": "85004",
+"price": 340,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Interior + exterior cleaning",
+"city": "Austin, TX",
+"zip": "78701",
+"price": 340,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Water softener install",
+"city": "Knoxville, TN",
+"zip": "37902",
+"price": 1480,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Door repair",
+"city": "St. Louis, MO",
+"zip": "63101",
+"price": 320,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "General pest treatment",
+"city": "Philadelphia, PA",
+"zip": "19103",
+"price": 225,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Single item pickup",
+"city": "Miami, FL",
+"zip": "33131",
+"price": 115,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Tree trimming",
+"city": "Cleveland, OH",
+"zip": "44113",
+"price": 440,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "Pool equipment repair",
+"city": "Savannah, GA",
+"zip": "31401",
+"price": 350,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Leak repair",
+"city": "Manchester, NH",
+"zip": "03101",
+"price": 440,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "AC tune-up",
+"city": "Indianapolis, IN",
+"zip": "46204",
+"price": 125,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Post-construction clean",
+"city": "Las Vegas, NV",
+"zip": "89101",
+"price": 430,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "EV charger install",
+"city": "Sioux Falls, SD",
+"zip": "57104",
+"price": 1250,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Roofing",
+"service": "Leak patch",
+"city": "Madison, WI",
+"zip": "53703",
+"price": 550,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Landscaping",
+"service": "Sod installation",
+"city": "Brooklyn, NY",
+"zip": "11215",
+"price": 2750,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Gardening",
+"service": "Weeding & cleanup",
+"city": "Detroit, MI",
+"zip": "48226",
+"price": 280,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Windows",
+"service": "Screen repair",
+"city": "Memphis, TN",
+"zip": "38103",
+"price": 60,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Treatment",
+"service": "Whole-home filter install",
+"city": "Little Rock, AR",
+"zip": "72201",
+"price": 1530,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Garage Doors",
+"service": "Spring replacement",
+"city": "Cincinnati, OH",
+"zip": "45202",
+"price": 340,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Pest Control",
+"service": "Rodent removal",
+"city": "Des Moines, IA",
+"zip": "50309",
+"price": 380,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Junk Removal",
+"service": "Full truckload",
+"city": "Lexington, KY",
+"zip": "40507",
+"price": 600,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Tree Services",
+"service": "Stump grinding",
+"city": "Oklahoma City, OK",
+"zip": "73102",
+"price": 275,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Pool Cleaning",
+"service": "Weekly pool service (monthly)",
+"city": "Albuquerque, NM",
+"zip": "87102",
+"price": 145,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Water heater install",
+"city": "Cheyenne, WY",
+"zip": "82001",
+"price": 1550,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "HVAC",
+"service": "Furnace repair",
+"city": "Denver, CO",
+"zip": "80202",
+"price": 470,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Cleaning",
+"service": "Standard home clean",
+"city": "San Antonio, TX",
+"zip": "78205",
+"price": 125,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Electrical",
+"service": "Ceiling fan install",
+"city": "Omaha, NE",
+"zip": "68102",
+"price": 255,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Plumbing",
+"service": "Drain cleaning",
+"city": "Alameda, CA",
+"zip": "94501",
+"price": 350,
+"kind": "Charged",
+"sample": false
+},
+{
+"trade": "Cleaning",
+"service": "Standard home clean",
+"city": "Alameda, CA",
+"zip": "94501",
+"price": 250,
+"kind": "Paid",
+"sample": false
+}
+]
