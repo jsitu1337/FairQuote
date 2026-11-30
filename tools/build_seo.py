@@ -292,6 +292,34 @@ u = page("prices/", "Home service price guides: what jobs really cost | FairQuot
          desc=f"Typical prices and ranges for {sum(len(v) for v in by_trade.values())} common home-service jobs, from plumbing and HVAC to cleaning and roofing. Know the price before you say yes.")
 urls.append((u, "0.9"))
 
+# ---- 404 page (GitHub Pages serves /404.html for unknown URLs; absolute links so it works at any depth)
+trade_links = "".join(f"<li><a href='/prices/{slug(t)}/'>{esc(t)}<small>{len(by_trade[t])} services</small></a></li>" for t in sorted(by_trade))
+nf = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found | FairQuote</title>
+<meta name="robots" content="noindex">
+<style>{CSS}</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="/">Fair<span>Quote</span></a><a class="btn" href="/#prices">Browse prices</a></header>
+<h1>We couldn't find that page</h1>
+<p class="lead">The link may be mistyped or out of date. Here are some places to go instead.</p>
+<p><a class="btn" href="/prices/">See all price guides</a></p>
+<p><a href="/">Back to the home page</a></p>
+<h2>Browse by trade</h2>
+<ul class="grid">{trade_links}</ul>
+<footer><p><a href="/prices/">All price guides</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/#terms">Terms</a><a href="/#privacy">Privacy</a></p>
+<p>© 2026 FairQuote. Prices are estimates and self-reported, and are not quotes or professional advice.</p></footer>
+</div>
+</body>
+</html>
+"""
+(ROOT / "404.html").write_text(nf, encoding="utf-8")
+
 # ---- robots.txt and sitemap.xml
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 entries = [("/", "1.0")] + sorted(urls)
