@@ -147,7 +147,7 @@ def page(path, title, body, crumbs):
 </head>
 <body>
 <div class="wrap">
-<header><a class="logo" href="/">Fair<span>Quote</span></a><a class="btn" href="/">Browse &amp; share prices</a></header>
+<header><a class="logo" href="/">Fair<span>Quote</span></a><a class="btn" href="/#prices">Browse prices</a></header>
 <nav class="bc" aria-label="Breadcrumb">{bc}</nav>
 {body}
 <footer><p><a href="/prices/">All price guides</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/#terms">Terms</a><a href="/#privacy">Privacy</a></p>
@@ -229,7 +229,7 @@ for trade, svcs in by_trade.items():
 <ul>{''.join('<li>%s</li>' % esc(d) for d in drivers)}</ul>
 <h2>Before you say yes</h2>
 <ul><li>Get at least three written quotes for the same scope of work.</li><li>Ask what is included: parts, permits, haul-away and warranty.</li><li>Compare each quote to the middle range above. A price far outside it is worth a question.</li></ul>
-<p><a class="btn" href="/">See prices near you &amp; share what you paid</a></p>
+<p><a class="btn" href="/#prices">See prices near you &amp; share what you paid</a></p>
 <h2>Other {esc(trade.lower())} prices</h2>
 <ul>{sibs}</ul>"""
         u = page(f"prices/{slug(trade)}/{slug(svc)}/", f"{svc} cost in 2026: about {usd(s['med'])} | FairQuote", body,
@@ -267,7 +267,7 @@ for trade, svcs in by_trade.items():
 <ul class="grid">{''.join(items)}</ul>
 <h2>What changes the price</h2><ul>{''.join('<li>%s</li>' % esc(d) for d in drivers)}</ul>
 <div class="note">Figures combine FairQuote estimates (from published cost guides, adjusted by region) with prices shared by members. Each page shows the split.</div>
-<p><a class="btn" href="/">See prices near you &amp; share what you paid</a></p>"""
+<p><a class="btn" href="/#prices">See prices near you &amp; share what you paid</a></p>"""
     u = page(f"prices/{slug(trade)}/", f"{trade} prices in 2026: what jobs really cost | FairQuote", body,
              [("Home", "/"), ("Price guides", "/prices/"), (trade, None)])
     urls.append((u, "0.9"))
