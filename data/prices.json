@@ -1,7 +1,7 @@
 [
 {
-"trade": "Plumbing",
-"service": "Water heater install",
+"trade": "Water Heaters",
+"service": "Tank water heater replacement",
 "city": "Alameda, CA",
 "zip": "94501",
 "price": 2650,
@@ -9,8 +9,8 @@
 "sample": true
 },
 {
-"trade": "Plumbing",
-"service": "Water heater install",
+"trade": "Water Heaters",
+"service": "Tank water heater replacement",
 "city": "Oakland, CA",
 "zip": "94611",
 "price": 4350,
@@ -450,8 +450,8 @@
 "sample": true
 },
 {
-"trade": "Plumbing",
-"service": "Water heater install",
+"trade": "Water Heaters",
+"service": "Tank water heater replacement",
 "city": "Los Angeles, CA",
 "zip": "90025",
 "price": 2350,
@@ -1008,8 +1008,8 @@
 "sample": true
 },
 {
-"trade": "Plumbing",
-"service": "Water heater install",
+"trade": "Water Heaters",
+"service": "Tank water heater replacement",
 "city": "Cincinnati, OH",
 "zip": "45202",
 "price": 1660,
@@ -1638,8 +1638,8 @@
 "sample": true
 },
 {
-"trade": "Plumbing",
-"service": "Water heater install",
+"trade": "Water Heaters",
+"service": "Tank water heater replacement",
 "city": "Brooklyn, NY",
 "zip": "11215",
 "price": 2350,
@@ -2016,8 +2016,8 @@
 "sample": true
 },
 {
-"trade": "Plumbing",
-"service": "Water heater install",
+"trade": "Water Heaters",
+"service": "Tank water heater replacement",
 "city": "Newark, NJ",
 "zip": "07102",
 "price": 1980,
@@ -2394,8 +2394,8 @@
 "sample": true
 },
 {
-"trade": "Plumbing",
-"service": "Water heater install",
+"trade": "Water Heaters",
+"service": "Tank water heater replacement",
 "city": "Cheyenne, WY",
 "zip": "82001",
 "price": 1550,
@@ -2446,5 +2446,365 @@
 "price": 250,
 "kind": "Paid",
 "sample": false
+},
+{
+"trade": "Water Heaters",
+"service": "Tank water heater replacement",
+"city": "San Diego, CA",
+"zip": "92101",
+"price": 1650,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Water Heaters",
+"service": "Tank water heater replacement",
+"city": "Charleston, SC",
+"zip": "29401",
+"price": 1480,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Heaters",
+"service": "Tank water heater replacement",
+"city": "Phoenix, AZ",
+"zip": "85004",
+"price": 1420,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Heaters",
+"service": "Tank water heater replacement",
+"city": "Burlington, VT",
+"zip": "05401",
+"price": 1460,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Heaters",
+"service": "Tankless water heater installation",
+"city": "Los Angeles, CA",
+"zip": "90025",
+"price": 5775,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Heaters",
+"service": "Tankless water heater installation",
+"city": "Brooklyn, NY",
+"zip": "11215",
+"price": 5700,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Heaters",
+"service": "Tankless water heater installation",
+"city": "Berkeley, CA",
+"zip": "94705",
+"price": 6200,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Heaters",
+"service": "Tankless water heater installation",
+"city": "Little Rock, AR",
+"zip": "72201",
+"price": 4325,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Heaters",
+"service": "Tankless water heater installation",
+"city": "Manchester, NH",
+"zip": "03101",
+"price": 4800,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Heaters",
+"service": "Water heater repair",
+"city": "Fremont, CA",
+"zip": "94538",
+"price": 560,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Heaters",
+"service": "Water heater repair",
+"city": "Raleigh, NC",
+"zip": "27601",
+"price": 450,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Water Heaters",
+"service": "Water heater repair",
+"city": "Louisville, KY",
+"zip": "40202",
+"price": 485,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Bathroom Remodeling",
+"service": "Half bath remodel",
+"city": "Fremont, CA",
+"zip": "94538",
+"price": 7200,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Bathroom Remodeling",
+"service": "Half bath remodel",
+"city": "Nashville, TN",
+"zip": "37203",
+"price": 6550,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Bathroom Remodeling",
+"service": "Small bathroom remodel",
+"city": "San Jose, CA",
+"zip": "95123",
+"price": 11200,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Bathroom Remodeling",
+"service": "Small bathroom remodel",
+"city": "Billings, MT",
+"zip": "59101",
+"price": 10200,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Bathroom Remodeling",
+"service": "Small bathroom remodel",
+"city": "Baltimore, MD",
+"zip": "21201",
+"price": 9300,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Bathroom Remodeling",
+"service": "Full bathroom remodel",
+"city": "San Francisco, CA",
+"zip": "94110",
+"price": 21300,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Bathroom Remodeling",
+"service": "Full bathroom remodel",
+"city": "Seattle, WA",
+"zip": "98101",
+"price": 18800,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Bathroom Remodeling",
+"service": "Full bathroom remodel",
+"city": "Cincinnati, OH",
+"zip": "45202",
+"price": 16800,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Bathroom Remodeling",
+"service": "Primary bathroom remodel",
+"city": "Walnut Creek, CA",
+"zip": "94596",
+"price": 50000,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Bathroom Remodeling",
+"service": "Primary bathroom remodel",
+"city": "Salt Lake City, UT",
+"zip": "84101",
+"price": 33250,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Bathroom Remodeling",
+"service": "Primary bathroom remodel",
+"city": "Austin, TX",
+"zip": "78701",
+"price": 38500,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Bathroom Remodeling",
+"service": "Shower replacement",
+"city": "Los Angeles, CA",
+"zip": "90025",
+"price": 6350,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Bathroom Remodeling",
+"service": "Shower replacement",
+"city": "Alameda, CA",
+"zip": "94501",
+"price": 6100,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Bathroom Remodeling",
+"service": "Shower replacement",
+"city": "Walnut Creek, CA",
+"zip": "94596",
+"price": 7100,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Kitchen Remodeling",
+"service": "Minor kitchen remodel",
+"city": "San Francisco, CA",
+"zip": "94110",
+"price": 28250,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Kitchen Remodeling",
+"service": "Minor kitchen remodel",
+"city": "Kansas City, MO",
+"zip": "64105",
+"price": 24000,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Kitchen Remodeling",
+"service": "Minor kitchen remodel",
+"city": "Charleston, WV",
+"zip": "25301",
+"price": 21000,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Kitchen Remodeling",
+"service": "Midrange kitchen remodel",
+"city": "Fremont, CA",
+"zip": "94538",
+"price": 67500,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Kitchen Remodeling",
+"service": "Midrange kitchen remodel",
+"city": "San Jose, CA",
+"zip": "95123",
+"price": 67500,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Kitchen Remodeling",
+"service": "Midrange kitchen remodel",
+"city": "Sacramento, CA",
+"zip": "95814",
+"price": 56000,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Kitchen Remodeling",
+"service": "Major kitchen remodel",
+"city": "Alameda, CA",
+"zip": "94501",
+"price": 98500,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Kitchen Remodeling",
+"service": "Major kitchen remodel",
+"city": "Fremont, CA",
+"zip": "94538",
+"price": 104500,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Kitchen Remodeling",
+"service": "Major kitchen remodel",
+"city": "Omaha, NE",
+"zip": "68102",
+"price": 78000,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Kitchen Remodeling",
+"service": "Cabinet replacement",
+"city": "San Jose, CA",
+"zip": "95123",
+"price": 11700,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Kitchen Remodeling",
+"service": "Cabinet replacement",
+"city": "Des Moines, IA",
+"zip": "50309",
+"price": 7900,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Kitchen Remodeling",
+"service": "Cabinet replacement",
+"city": "Sioux Falls, SD",
+"zip": "57104",
+"price": 9200,
+"kind": "Paid",
+"sample": true
+},
+{
+"trade": "Kitchen Remodeling",
+"service": "Countertop replacement",
+"city": "San Francisco, CA",
+"zip": "94110",
+"price": 4250,
+"kind": "Charged",
+"sample": true
+},
+{
+"trade": "Kitchen Remodeling",
+"service": "Countertop replacement",
+"city": "Denver, CO",
+"zip": "80202",
+"price": 4450,
+"kind": "Paid",
+"sample": true
 }
 ]

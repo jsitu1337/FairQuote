@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2011a3%203%200%200%201%203-3h19a5%205%200%200%201%203.5%201.5l21%2021a5%205%200%200%201%200%207L38%2055.5a5%205%200%200%201-7%200l-21-21A5%205%200%200%201%208%2031z%22%20fill%3D%22%231769c9%22/%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2219%22%20r%3D%224%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M27%2035l7%207%2012-12%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <title>FairQuote – Know the price before you say yes</title>
-<script>(function(){var l=null;try{l=localStorage.getItem("fq_lang")}catch(e){}if(!l)l=(navigator.language||"en").toLowerCase().slice(0,2);if(l&&l!=="en"&&/^(es|zh|vi|tl|fil|ar|fr|ko|ru|ht)$/.test(l)){var s=document.createElement("script");s.id="i18nd";s.src="i18n-data.js?v=1";s.async=true;document.head.appendChild(s)}})()</script>
+<script>(function(){var l=null;try{l=localStorage.getItem("fq_lang")}catch(e){}if(!l)l=(navigator.language||"en").toLowerCase().slice(0,2);if(l&&l!=="en"&&/^(es|zh|vi|tl|fil|ar|fr|ko|ru|ht)$/.test(l)){var s=document.createElement("script");s.id="i18nd";s.src="i18n-data.js?v=2";s.async=true;document.head.appendChild(s)}})()</script>
 <meta name="description" content="See what plumbers, HVAC techs, cleaners and other home pros really charge. Real prices shared by homeowners and pros, so you know the price before you say yes.">
 <link rel="canonical" href="https://fairquote.work/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fairquote.work/#org","name":"FairQuote","url":"https://fairquote.work/","description":"FairQuote shows typical prices for home services so homeowners can judge a quote before they say yes."},{"@type":"WebSite","@id":"https://fairquote.work/#site","url":"https://fairquote.work/","name":"FairQuote","description":"Typical prices for plumbing, HVAC, cleaning and other home services, from member-shared reports and labelled estimates.","publisher":{"@id":"https://fairquote.work/#org"}}]}</script>
@@ -412,7 +412,8 @@ if(GA_ON){
 var db = null;
 try{ if(/^https:\/\//.test(SUPABASE_URL) && window.supabase) db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){}
 
-var TR={Plumbing:["Water heater install","Drain cleaning","Toilet repair","Leak repair"],
+var TR={Plumbing:["Drain cleaning","Toilet repair","Leak repair"],
+"Water Heaters":["Tank water heater replacement","Tankless water heater installation","Water heater repair"],
 HVAC:["AC tune-up","Furnace repair","AC install","Duct cleaning"],
 Cleaning:["Standard home clean","Deep clean","Move-out clean","Post-construction clean"],
 Electrical:["Outlet install","Panel upgrade","Ceiling fan install","EV charger install"],
@@ -425,7 +426,9 @@ Windows:["Exterior window cleaning","Interior + exterior cleaning","Window repla
 "Pest Control":["General pest treatment","Termite inspection","Termite treatment","Rodent removal"],
 "Junk Removal":["Single item pickup","Half truckload","Full truckload","Garage or storage cleanout"],
 "Tree Services":["Tree trimming","Tree removal","Stump grinding","Storm cleanup"],
-"Pool Cleaning":["Weekly pool service (monthly)","One-time deep clean","Pool equipment repair","Green pool recovery"]};
+"Pool Cleaning":["Weekly pool service (monthly)","One-time deep clean","Pool equipment repair","Green pool recovery"],
+"Bathroom Remodeling":["Half bath remodel","Small bathroom remodel","Full bathroom remodel","Primary bathroom remodel","Shower replacement"],
+"Kitchen Remodeling":["Minor kitchen remodel","Midrange kitchen remodel","Major kitchen remodel","Cabinet replacement","Countertop replacement"]};
 var ZM={"Oakland":"94607","San Jose":"95112","Sacramento":"95814","Fresno":"93721","San Diego":"92101","Alameda":"94501"},ZC={};
 for(var k in ZM)ZC[ZM[k]]=k;
 var D=[],tr="Plumbing";
@@ -453,7 +456,7 @@ return'<div class="stats"><div class="stat"><small>Median</small><b>'+money(s.me
 var NOREP='<div class="empty">No reports yet for this combination. Be the first to share a price.</div>';
 /* Members (anyone who has shared a price) see the full library; everyone else gets a 3-row teaser from the server, with blurred placeholder rows. */
 var member=false;
-var FS=["Water heater install","Drain cleaning","Panel upgrade","Deep clean","Leak repair","Tree trimming","AC tune-up"],FC=["Oakland","Alameda","Berkeley","Fremont","Hayward","San Leandro"],FP=["$2,450","$385","$1,190","$640","$4,100","$215"];
+var FS=["Tank water heater replacement","Drain cleaning","Panel upgrade","Deep clean","Leak repair","Tree trimming","AC tune-up"],FC=["Oakland","Alameda","Berkeley","Fremont","Hayward","San Leandro"],FP=["$2,450","$385","$1,190","$640","$4,100","$215"];
 function lockedRow(i){return'<tr class="lk" aria-hidden="true" inert><td>'+FS[(i*3+1)%FS.length]+'</td><td>'+FC[(i*5+2)%FC.length]+' <span style="color:var(--mut)">94601</span></td><td class="p">'+FP[(i*7+3)%FP.length]+'</td><td><span class="tag">Paid</span></td><td>Jun 2026</td><td style="color:var(--mut)">9 days ago</td></tr>'}
 function previewData(a){return db.rpc("reports_preview",a)}
 var gseq=0,gtm=0;
@@ -746,7 +749,7 @@ function ensure(cb){if(I){cb();return}
  function ready(){if(window.__I18N){I=__I18N.I;PAT=__I18N.PAT;HTM=__I18N.HTM;cb()}}
  if(window.__I18N){ready();return}
  var s=document.getElementById("i18nd");
- if(!s){s=document.createElement("script");s.id="i18nd";s.src="i18n-data.js?v=1";document.head.appendChild(s)}
+ if(!s){s=document.createElement("script");s.id="i18nd";s.src="i18n-data.js?v=2";document.head.appendChild(s)}
  s.addEventListener("load",ready)}
 function setLang(l,save){
  if(!(l in LOC))l="en";LANG=l;

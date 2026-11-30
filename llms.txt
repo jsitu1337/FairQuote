@@ -4,24 +4,27 @@
 
 ## Key pages
 
-- [Price guides](https://fairquote.work/prices/): typical prices and ranges for 53 common jobs
+- [Price guides](https://fairquote.work/prices/): typical prices and ranges for 65 common jobs
 - [How we get our numbers](https://fairquote.work/methodology/): data sources, estimates vs member reports, how medians and ranges are calculated
 - [Home](https://fairquote.work/): browse prices, share a price, request quotes
 
 ## Price guides by trade
 
+- [Bathroom Remodeling](https://fairquote.work/prices/bathroom-remodeling/): Bathroom renovation (full remodel), Half bath remodel, Primary bathroom remodel, Shower replacement, Small bathroom remodel
 - [Cleaning](https://fairquote.work/prices/cleaning/): Deep house cleaning, House cleaning, Move-out cleaning, Post-construction cleaning
 - [Electrical](https://fairquote.work/prices/electrical/): Ceiling fan installation, EV charger installation, Electrical panel upgrade, Outlet installation
 - [Garage Doors](https://fairquote.work/prices/garage-doors/): Garage door opener installation, Garage door repair, Garage door replacement, Garage door spring replacement
 - [Gardening](https://fairquote.work/prices/gardening/): Garden bed installation, Garden maintenance, Hedge trimming, Weeding and yard cleanup
 - [HVAC](https://fairquote.work/prices/hvac/): AC installation, Air duct cleaning, Furnace repair, HVAC maintenance (AC tune-up)
 - [Junk Removal](https://fairquote.work/prices/junk-removal/): Full-truckload junk removal, Garage cleanout, Half-truckload junk removal, Single-item junk removal
+- [Kitchen Remodeling](https://fairquote.work/prices/kitchen-remodeling/): Kitchen cabinet replacement, Kitchen countertop replacement, Kitchen remodeling (midrange), Major kitchen remodel, Minor kitchen remodel
 - [Landscaping](https://fairquote.work/prices/landscaping/): Landscape design and installation, Lawn mowing service, Sod installation, Sprinkler and irrigation repair
 - [Pest Control](https://fairquote.work/prices/pest-control/): Pest control, Rodent removal, Termite inspection, Termite treatment
-- [Plumbing](https://fairquote.work/prices/plumbing/): Drain cleaning, Plumbing leak repair, Toilet repair, Water heater replacement
+- [Plumbing](https://fairquote.work/prices/plumbing/): Drain cleaning, Plumbing leak repair, Toilet repair
 - [Pool Cleaning](https://fairquote.work/prices/pool-cleaning/): Green pool cleanup, Pool cleaning service, Pool deep cleaning, Pool equipment repair
 - [Roofing](https://fairquote.work/prices/roofing/): Roof leak repair, Roof replacement
 - [Tree Services](https://fairquote.work/prices/tree-services/): Storm tree cleanup, Stump grinding, Tree removal, Tree trimming
+- [Water Heaters](https://fairquote.work/prices/water-heaters/): Tankless water heater installation, Water heater repair, Water heater replacement
 - [Water Treatment](https://fairquote.work/prices/water-treatment/): Reverse osmosis system installation, Water softener installation, Whole-house water filter installation
 - [Windows](https://fairquote.work/prices/windows/): Exterior window cleaning, Window cleaning (inside and out), Window replacement, Window screen repair
 

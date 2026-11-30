@@ -56,6 +56,12 @@ INFO = {
                      ["Volume: single item, half or full truck", "Heavy or hazardous items (appliances, mattresses, e-waste)", "Stairs and carry distance", "Local dump fees"]),
     "Tree Services": ("Tree work is priced by height, access and risk, and whether a crane or lift is needed.",
                       ["Tree height, trunk diameter and species", "Proximity to buildings and power lines", "Access for equipment", "Debris haul-away and stump grinding"]),
+    "Water Heaters": ("Water heater cost depends on the type of unit, its size and how easy it is to swap in the space you have.",
+                      ["Tank vs. tankless, and capacity (gallons) or flow rate", "Gas vs. electric, and any venting or gas-line changes", "Permit and code upgrades such as expansion tanks or seismic straps", "Removal and disposal of the old unit"]),
+    "Bathroom Remodeling": ("Bathroom remodel and renovation cost depends on how much is gutted, the size of the room and the finishes you choose.",
+                            ["Size of the bathroom and whether the layout or plumbing moves", "Tile, fixtures, vanity and shower or tub choices", "Hidden problems behind walls such as water damage or old pipes", "Permit costs and your contractor's labor rates"]),
+    "Kitchen Remodeling": ("Kitchen remodel cost is driven by cabinets, countertops and appliances, and by whether walls, plumbing or electrical move.",
+                           ["Cabinet quality: stock, semi-custom or custom", "Countertop material and appliance package", "Layout changes, structural work and new electrical or plumbing", "Permits and your contractor's labor rates"]),
     "Pool Cleaning": ("Pool service is priced by pool size and condition, and whether you book weekly service or a one-time job.",
                       ["Pool size and surface type", "Weekly service vs. one-time cleaning", "Chemical costs and water condition (for example green water)", "Equipment age and repair parts"]),
 }
@@ -76,6 +82,9 @@ SEO_NAME = {
  "General pest treatment": "Pest control", "Termite inspection": "Termite inspection", "Termite treatment": "Termite treatment", "Rodent removal": "Rodent removal",
  "Single item pickup": "Single-item junk removal", "Half truckload": "Half-truckload junk removal", "Full truckload": "Full-truckload junk removal", "Garage or storage cleanout": "Garage cleanout",
  "Tree trimming": "Tree trimming", "Tree removal": "Tree removal", "Stump grinding": "Stump grinding", "Storm cleanup": "Storm tree cleanup",
+ "Tank water heater replacement": "Water heater replacement", "Tankless water heater installation": "Tankless water heater installation", "Water heater repair": "Water heater repair",
+ "Half bath remodel": "Half bath remodel", "Small bathroom remodel": "Small bathroom remodel", "Full bathroom remodel": "Bathroom renovation (full remodel)", "Primary bathroom remodel": "Primary bathroom remodel", "Shower replacement": "Shower replacement",
+ "Minor kitchen remodel": "Minor kitchen remodel", "Midrange kitchen remodel": "Kitchen remodeling (midrange)", "Major kitchen remodel": "Major kitchen remodel", "Cabinet replacement": "Kitchen cabinet replacement", "Countertop replacement": "Kitchen countertop replacement",
  "Weekly pool service (monthly)": "Pool cleaning service", "One-time deep clean": "Pool deep cleaning", "Pool equipment repair": "Pool equipment repair", "Green pool recovery": "Green pool cleanup",
 }
 
@@ -219,6 +228,15 @@ def method(s):
             "Real quotes vary by home, contractor and date. Use these figures as a range to compare against, not as a quote. <a href=\"/methodology/\">How we get these numbers</a>.</p>")
 
 
+def region_meds(rs):
+    by = {}
+    for r in rs:
+        reg = REGION.get(state(r["city"]))
+        if reg:
+            by.setdefault(reg, []).append(r)
+    return [(reg, stats(by[reg])["med"]) for reg in ["West", "Midwest", "South", "Northeast"] if len(by.get(reg, [])) >= MIN_REGION_N]
+
+
 def region_table(rs):
     by = {}
     for r in rs:
@@ -253,8 +271,12 @@ for trade, svcs in by_trade.items():
         also = "" if ph.lower() == svc.lower() else f'<p class="muted">In the FairQuote app this job is listed as &ldquo;{esc(svc)}&rdquo;.</p>'
         fair = (f"Quotes under {usd(s['q1'])} are on the low side, so check what is included. Quotes from {usd(s['q1'])} to {usd(s['q3'])} are typical. "
                 f"Above {usd(s['q3'])} is high, so ask for an itemized breakdown or a second quote.")
+        rm = region_meds(rs)
+        near = ("In our data a typical {} costs about ".format(name) + ", ".join(f"{usd(m)} in the {reg}" for reg, m in rm) + ". ") if len(rm) >= 2 else ""
+        near += "To see prices near you, search by city or ZIP code in FairQuote and compare your quote to what neighbors paid."
         faq = [
             (f"How much does {name} cost?", f"Based on {s['n']} price points, a typical {name} costs about {usd(s['med'])}. Most jobs fall between {usd(s['q1'])} and {usd(s['q3'])}, and the full range is {usd(s['min'])} to {usd(s['max'])}."),
+            (f"How much does {name} cost near me?", "Prices depend on where you live. " + near),
             (f"Is {usd(s['q3'])} too much for {name}?", f"{usd(s['q3'])} is at the high end of the typical range for {name}. " + fair),
             (f"What affects the cost of {name}?", intro + " Main factors: " + "; ".join(d[0].lower() + d[1:] for d in drivers) + "."),
             ("Are these real quotes?", "No. The figures are a mix of FairQuote estimates built from published cost guides and prices shared by members. Use them as a range to compare your own quotes against."),
@@ -268,6 +290,9 @@ for trade, svcs in by_trade.items():
 {stat_cards(s)}
 {method(s)}
 {region_table(rs)}
+<h2>{esc(ph)} cost near me</h2>
+<p>Prices depend on where you live. {esc(near)}</p>
+<p><a class="btn" href="/#prices/{slug(trade)}/{slug(svc)}">Search prices by city or ZIP code</a></p>
 <h2>Is my {esc(name)} quote fair?</h2>
 <p>{esc(fair)}</p>
 <h2>What changes the price</h2>
@@ -339,6 +364,21 @@ u = page("prices/", "Home service cost guide: what common jobs really cost | Fai
          [("Home", "/"), ("Price guides", None)],
          desc=f"What {sum(len(v) for v in by_trade.values())} common home-service jobs cost, from plumbing and HVAC to cleaning and roofing. Check if your quote is fair before you say yes.")
 urls.append((u, "0.9"))
+
+# ---- retired URL: the old Plumbing > Water heater install page now lives under Water Heaters
+REDIRECTS = {"prices/plumbing/water-heater-install/": "prices/water-heaters/tank-water-heater-replacement/"}
+for old, new in REDIRECTS.items():
+    assert (ROOT / new / "index.html").exists(), new
+    dest = f"{SITE}/{new}"
+    stub = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Moved | FairQuote</title>
+<link rel="canonical" href="{dest}"><meta http-equiv="refresh" content="0; url=/{new}">
+<meta name="robots" content="noindex,follow"></head>
+<body><p>This page moved to <a href="/{new}">{dest}</a>.</p></body></html>
+"""
+    (ROOT / old / "index.html").parent.mkdir(parents=True, exist_ok=True)
+    (ROOT / old / "index.html").write_text(stub, encoding="utf-8")
+    urls = [(u_, p_) for u_, p_ in urls if u_ != "/" + old]
 
 # ---- 404 page (GitHub Pages serves /404.html for unknown URLs; absolute links so it works at any depth)
 trade_links = "".join(f"<li><a href='/prices/{slug(t)}/'>{esc(t)}<small>{len(by_trade[t])} services</small></a></li>" for t in sorted(by_trade))
