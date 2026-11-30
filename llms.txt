@@ -6,6 +6,7 @@
 
 - [Price guides](https://fairquote.work/prices/): typical prices and ranges for 65 common jobs
 - [How we get our numbers](https://fairquote.work/methodology/): data sources, estimates vs member reports, how medians and ranges are calculated
+- [Quote checker](https://fairquote.work/check-quote/): free tool that compares a contractor quote with typical prices in your ZIP code
 - [Home](https://fairquote.work/): browse prices, share a price, request quotes
 
 ## Price guides by trade

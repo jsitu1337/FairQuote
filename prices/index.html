@@ -7,6 +7,8 @@
 <meta name="description" content="What 65 common home-service jobs cost, from plumbing and HVAC to cleaning and roofing. Check if your quote is fair before you say yes.">
 <link rel="canonical" href="https://fairquote.work/prices/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fairquote.work/"}, {"@type": "ListItem", "position": 2, "name": "Price guides", "item": "https://fairquote.work/prices/"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E07204L0E1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-E07204L0E1");</script>
 <style>
 :root{--bg:#f3f8fc;--card:#fff;--ink:#12263a;--mut:#5b6f82;--line:#dce7f0;--acc:#1769c9;--acc2:#e4f0fc;--on:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#0e1722;--card:#162331;--ink:#e8f1fa;--mut:#93a8bc;--line:#263a4e;--acc:#5aa9ff;--acc2:#15304d;--on:#07111c}}
@@ -31,6 +33,19 @@ th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{col
 td.n,th.n{text-align:right;white-space:nowrap}
 ul{padding-left:20px}li{margin:4px 0}
 .muted{color:var(--mut);font-size:14px;margin:0 0 6px}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+.zipbox form,.qc form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:10px 0 0}
+.zipbox input,.qc input,.qc select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0}
+.zipbox input{width:150px}.qc label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);flex:1 1 180px;min-width:0}
+.qc label.w{flex:2 1 260px}.qc select,.qc input{width:100%}
+.res{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.res .big{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}
+.res .err{color:#c0392b}
+.qbar{position:relative;height:16px;border-radius:99px;background:var(--line);margin:30px 0 8px;overflow:visible}
+.qbar span{position:absolute;top:0;bottom:0}.qbar .z1{background:var(--acc2);border-radius:99px 0 0 99px}.qbar .z2{background:var(--acc);opacity:.85}.qbar .z3{background:var(--acc2);border-radius:0 99px 99px 0}
+.qbar .mk{top:-7px;bottom:-7px;width:4px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.qbar .tg{position:absolute;top:-26px;transform:translateX(-50%);font-size:12px;font-weight:700;white-space:nowrap}
+.qlab{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
 .note{background:var(--acc2);border-radius:10px;padding:12px 14px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:0;list-style:none}
 .grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none}
@@ -48,8 +63,8 @@ footer a{margin-right:14px;white-space:nowrap;display:inline-block}
 <p class="lead">What do plumbers, electricians, cleaners and other home pros really charge? Typical prices and ranges for 65 common jobs, so you know the price before you say yes.</p>
 <ul class="grid"><li><a href='/prices/bathroom-remodeling/'>Bathroom Remodeling<small>5 services</small></a></li><li><a href='/prices/cleaning/'>Cleaning<small>4 services</small></a></li><li><a href='/prices/electrical/'>Electrical<small>4 services</small></a></li><li><a href='/prices/garage-doors/'>Garage Doors<small>4 services</small></a></li><li><a href='/prices/gardening/'>Gardening<small>4 services</small></a></li><li><a href='/prices/hvac/'>HVAC<small>4 services</small></a></li><li><a href='/prices/junk-removal/'>Junk Removal<small>4 services</small></a></li><li><a href='/prices/kitchen-remodeling/'>Kitchen Remodeling<small>5 services</small></a></li><li><a href='/prices/landscaping/'>Landscaping<small>4 services</small></a></li><li><a href='/prices/pest-control/'>Pest Control<small>4 services</small></a></li><li><a href='/prices/plumbing/'>Plumbing<small>3 services</small></a></li><li><a href='/prices/pool-cleaning/'>Pool Cleaning<small>4 services</small></a></li><li><a href='/prices/roofing/'>Roofing<small>2 services</small></a></li><li><a href='/prices/tree-services/'>Tree Services<small>4 services</small></a></li><li><a href='/prices/water-heaters/'>Water Heaters<small>3 services</small></a></li><li><a href='/prices/water-treatment/'>Water Treatment<small>3 services</small></a></li><li><a href='/prices/windows/'>Windows<small>4 services</small></a></li></ul>
 <p class="note">Figures combine FairQuote estimates (from published cost guides, adjusted by region) with prices shared by members. Each page shows the split.</p>
-<p><a class="btn" href="/">Share a price or get quotes</a></p>
-<footer><p><a href="/prices/">All price guides</a><a href="/methodology/">How we get our numbers</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/#terms">Terms</a><a href="/#privacy">Privacy</a></p>
+<p><a class="btn" href="/check-quote/">Check if your quote is fair</a> &nbsp; <a href="/">Share a price or get quotes</a></p>
+<footer><p><a href="/prices/">All price guides</a><a href="/check-quote/">Check a quote</a><a href="/methodology/">How we get our numbers</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/#terms">Terms</a><a href="/#privacy">Privacy</a></p>
 <p><a href="/prices/bathroom-remodeling/">Bathroom Remodeling</a><a href="/prices/cleaning/">Cleaning</a><a href="/prices/electrical/">Electrical</a><a href="/prices/garage-doors/">Garage Doors</a><a href="/prices/gardening/">Gardening</a><a href="/prices/hvac/">HVAC</a><a href="/prices/junk-removal/">Junk Removal</a><a href="/prices/kitchen-remodeling/">Kitchen Remodeling</a><a href="/prices/landscaping/">Landscaping</a><a href="/prices/pest-control/">Pest Control</a><a href="/prices/plumbing/">Plumbing</a><a href="/prices/pool-cleaning/">Pool Cleaning</a><a href="/prices/roofing/">Roofing</a><a href="/prices/tree-services/">Tree Services</a><a href="/prices/water-heaters/">Water Heaters</a><a href="/prices/water-treatment/">Water Treatment</a><a href="/prices/windows/">Windows</a></p>
 <p>© 2026 FairQuote. Prices are estimates and self-reported, and are not quotes or professional advice.</p></footer>
 </div>

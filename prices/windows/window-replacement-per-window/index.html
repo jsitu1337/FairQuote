@@ -8,6 +8,8 @@
 <link rel="canonical" href="https://fairquote.work/prices/windows/window-replacement-per-window/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fairquote.work/"}, {"@type": "ListItem", "position": 2, "name": "Price guides", "item": "https://fairquote.work/prices/"}, {"@type": "ListItem", "position": 3, "name": "Windows", "item": "https://fairquote.work/prices/windows/"}, {"@type": "ListItem", "position": 4, "name": "Window replacement", "item": "https://fairquote.work/prices/windows/window-replacement-per-window/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does window replacement cost?", "acceptedAnswer": {"@type": "Answer", "text": "Based on 4 price points, a typical window replacement costs about $750. Most jobs fall between $705 and $848, and the full range is $660 to $1,050."}}, {"@type": "Question", "name": "How much does window replacement cost near me?", "acceptedAnswer": {"@type": "Answer", "text": "Prices depend on where you live. To see prices near you, search by city or ZIP code in FairQuote and compare your quote to what neighbors paid."}}, {"@type": "Question", "name": "Is $848 too much for window replacement?", "acceptedAnswer": {"@type": "Answer", "text": "$848 is at the high end of the typical range for window replacement. Quotes under $705 are on the low side, so check what is included. Quotes from $705 to $848 are typical. Above $848 is high, so ask for an itemized breakdown or a second quote."}}, {"@type": "Question", "name": "What affects the cost of window replacement?", "acceptedAnswer": {"@type": "Answer", "text": "Window work is priced per pane or per window, and by how many floors and how hard they are to reach. Main factors: number of windows and panes; story height and access; frame type and glass specification for replacements; interior vs. exterior service."}}, {"@type": "Question", "name": "Are these real quotes?", "acceptedAnswer": {"@type": "Answer", "text": "No. The figures are a mix of FairQuote estimates built from published cost guides and prices shared by members. Use them as a range to compare your own quotes against."}}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E07204L0E1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-E07204L0E1");</script>
 <style>
 :root{--bg:#f3f8fc;--card:#fff;--ink:#12263a;--mut:#5b6f82;--line:#dce7f0;--acc:#1769c9;--acc2:#e4f0fc;--on:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#0e1722;--card:#162331;--ink:#e8f1fa;--mut:#93a8bc;--line:#263a4e;--acc:#5aa9ff;--acc2:#15304d;--on:#07111c}}
@@ -32,6 +34,19 @@ th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{col
 td.n,th.n{text-align:right;white-space:nowrap}
 ul{padding-left:20px}li{margin:4px 0}
 .muted{color:var(--mut);font-size:14px;margin:0 0 6px}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+.zipbox form,.qc form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:10px 0 0}
+.zipbox input,.qc input,.qc select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0}
+.zipbox input{width:150px}.qc label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);flex:1 1 180px;min-width:0}
+.qc label.w{flex:2 1 260px}.qc select,.qc input{width:100%}
+.res{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.res .big{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}
+.res .err{color:#c0392b}
+.qbar{position:relative;height:16px;border-radius:99px;background:var(--line);margin:30px 0 8px;overflow:visible}
+.qbar span{position:absolute;top:0;bottom:0}.qbar .z1{background:var(--acc2);border-radius:99px 0 0 99px}.qbar .z2{background:var(--acc);opacity:.85}.qbar .z3{background:var(--acc2);border-radius:0 99px 99px 0}
+.qbar .mk{top:-7px;bottom:-7px;width:4px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.qbar .tg{position:absolute;top:-26px;transform:translateX(-50%);font-size:12px;font-weight:700;white-space:nowrap}
+.qlab{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
 .note{background:var(--acc2);border-radius:10px;padding:12px 14px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:0;list-style:none}
 .grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none}
@@ -55,11 +70,14 @@ footer a{margin-right:14px;white-space:nowrap;display:inline-block}
 <div><small>Data points</small><b>4</b></div></div>
 <div class="range" role="img" aria-label="Price range from $660 to $1,050, median $750"><i style="left:11.5%;width:36.5%"></i><u style="left:23.1%"></u></div>
 <div class="lab"><span>$660</span><span>$1,050</span></div></div>
+<div class="card zipbox" id="zip" data-key="windows/window-replacement-per-window"><b>See the typical window replacement price in your ZIP code</b>
+<form><input type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="ZIP code" aria-label="ZIP code"><button class="btn" type="submit">Show local price</button></form>
+<div class="res" hidden aria-live="polite"></div></div>
 <p class="note"><b>How to read these numbers.</b> Of the 4 data points on this page, 4 are FairQuote <b>estimates</b> built from published cost guides and adjusted for regional labor costs. Estimates are labelled as such and are replaced as more members share what they actually paid. Real quotes vary by home, contractor and date. Use these figures as a range to compare against, not as a quote. <a href="/methodology/">How we get these numbers</a>.</p>
 <h2>Price by region</h2><div class='card tw'><table><thead><tr><th>Region</th><th class='n'>Median</th><th class='n'>Range</th><th class='n'>Points</th></tr></thead><tbody><tr><td>South</td><td class='n'>$720</td><td class='n'>$660–$780</td><td class='n'>2</td></tr></tbody></table></div>
 <h2>Window replacement cost near me</h2>
 <p>Prices depend on where you live. To see prices near you, search by city or ZIP code in FairQuote and compare your quote to what neighbors paid.</p>
-<p><a class="btn" href="/#prices/windows/window-replacement-per-window">Search prices by city or ZIP code</a></p>
+<p><a class="btn" href="#zip">Enter your ZIP code above</a> &nbsp; <a href="/check-quote/?job=windows/window-replacement-per-window">Check a quote you received</a></p>
 <h2>Is my window replacement quote fair?</h2>
 <p>Quotes under $705 are on the low side, so check what is included. Quotes from $705 to $848 are typical. Above $848 is high, so ask for an itemized breakdown or a second quote.</p>
 <h2>What changes the price</h2>
@@ -71,9 +89,10 @@ footer a{margin-right:14px;white-space:nowrap;display:inline-block}
 <h2>Common questions</h2>
 <h3>How much does window replacement cost?</h3><p>Based on 4 price points, a typical window replacement costs about $750. Most jobs fall between $705 and $848, and the full range is $660 to $1,050.</p><h3>How much does window replacement cost near me?</h3><p>Prices depend on where you live. To see prices near you, search by city or ZIP code in FairQuote and compare your quote to what neighbors paid.</p><h3>Is $848 too much for window replacement?</h3><p>$848 is at the high end of the typical range for window replacement. Quotes under $705 are on the low side, so check what is included. Quotes from $705 to $848 are typical. Above $848 is high, so ask for an itemized breakdown or a second quote.</p><h3>What affects the cost of window replacement?</h3><p>Window work is priced per pane or per window, and by how many floors and how hard they are to reach. Main factors: number of windows and panes; story height and access; frame type and glass specification for replacements; interior vs. exterior service.</p><h3>Are these real quotes?</h3><p>No. The figures are a mix of FairQuote estimates built from published cost guides and prices shared by members. Use them as a range to compare your own quotes against.</p>
 <p><a href="/methodology/">How we get these numbers</a></p>
+<script src="/fq-local.js" defer></script>
 <h2>Other windows prices</h2>
 <ul><li><a href="/prices/windows/exterior-window-cleaning/">Exterior window cleaning</a></li><li><a href="/prices/windows/screen-repair/">Window screen repair</a></li><li><a href="/prices/windows/interior-exterior-cleaning/">Window cleaning (inside and out)</a></li></ul>
-<footer><p><a href="/prices/">All price guides</a><a href="/methodology/">How we get our numbers</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/#terms">Terms</a><a href="/#privacy">Privacy</a></p>
+<footer><p><a href="/prices/">All price guides</a><a href="/check-quote/">Check a quote</a><a href="/methodology/">How we get our numbers</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/#terms">Terms</a><a href="/#privacy">Privacy</a></p>
 <p><a href="/prices/bathroom-remodeling/">Bathroom Remodeling</a><a href="/prices/cleaning/">Cleaning</a><a href="/prices/electrical/">Electrical</a><a href="/prices/garage-doors/">Garage Doors</a><a href="/prices/gardening/">Gardening</a><a href="/prices/hvac/">HVAC</a><a href="/prices/junk-removal/">Junk Removal</a><a href="/prices/kitchen-remodeling/">Kitchen Remodeling</a><a href="/prices/landscaping/">Landscaping</a><a href="/prices/pest-control/">Pest Control</a><a href="/prices/plumbing/">Plumbing</a><a href="/prices/pool-cleaning/">Pool Cleaning</a><a href="/prices/roofing/">Roofing</a><a href="/prices/tree-services/">Tree Services</a><a href="/prices/water-heaters/">Water Heaters</a><a href="/prices/water-treatment/">Water Treatment</a><a href="/prices/windows/">Windows</a></p>
 <p>© 2026 FairQuote. Prices are estimates and self-reported, and are not quotes or professional advice.</p></footer>
 </div>
